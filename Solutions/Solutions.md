@@ -1,0 +1,66 @@
+# Dataverse Solutions
+This plugin allows for the download, extraction, source control, build and release of dataverse solutions using Azure DevOps Pipelines.
+
+## Getting Started
+Once you have initalised your project you will be able to select one of the following options:
+
+![](../media/Solutions.png)
+
+### Restore Dependencies
+This option will restore the local dependencies onto your PC.
+
+### Extract Solution
+This option will extract the solution from your Dataverse environment and place it into the solution folder.
+
+### Pack Solution
+This option will pack the local extracted solution into a zip file and placed it into the releases folder. Note: It will be packed as an unmanaged solution for import into a development environment.
+
+### Deploy Solution
+This option will install an unmanaged version of the solution into your Dataverse environment. 
+
+## Managed Solutions
+The creation of managed solutions is done using Azure DevOps Pipelines. The following steps are required to setup the pipeline:
+
+### Create a service connection (if required)
+To create a service connection, navigate to the project settings and select Service connections under Pipelines.
+
+![](../media/DevOps%20-%20Create%20Service%20Connection.png)
+
+Select Power Platform from the list of connection types. If it is not available, you will need to install the [Power Platform Build Tools extension from the marketplace](https://marketplace.visualstudio.com/items?itemName=microsoft-IsvExpTools.PowerPlatform-BuildTools).
+![](../media/DevOps%20-%20Create%20Service%20Connection%202.png)
+
+Enter the details for your dataverse enviroment into the panel and give the service connection a name, DEVENV is the default name used in the azure-piplines template from this extension.
+
+Note if you click "Grant access permission to all pipelines" it will save you from needing to setup access to this connection per pipeline.
+
+![](../media/DevOps%20-%20Create%20Service%20Connection%203.png)
+
+### Create a pipeline
+To create a pipeline, navigate to Pipelines and select New Pipeline.
+![](../media/DevOps%20-%20Create%20Pipeline.png)
+
+Select Azure Repos Git as the location of your code.
+![](../media/DevOps%20-%20Create%20Pipeline%202.png)
+
+Select the repository and branch that contains the extracted Dataverse solution. Azure devops should automatically select azure-pipelines.yml file from this repository. If it does not, you can select Existing Azure Pipelines YAML file and select the file from the repository.
+
+![](../media/DevOps%20-%20Create%20Pipeline%203.png)
+
+Once the pipeline has been created, you will need to edit the pipeline to add the service connection onto the Power Platform Checker step. Click the settings link above this step to edit the setting using the GUI. Note: Don't change the position of the cursor when using the GUI as it will replace whatever the highlighted text is when you click add.
+
+Once Completed you can press Save and run and it will execute the pipeline.
+
+### Accessing the built solution files
+The built solution files will be available in the artifacts section of the pipeline. You can download the files from here.
+
+## Release Pipelines
+The release pipeline is used to deploy the solution to a Dataverse environment. The following steps are required to setup the pipeline:
+
+1. Create a new release pipeline
+2. Add an artifact to the pipeline
+3. Add a stage to the pipeline
+4. Add a task to the stage
+5. Configure the task
+6. Save the pipeline
+7. Create a release
+
