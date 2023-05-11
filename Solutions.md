@@ -1,5 +1,5 @@
 # Dataverse Solutions
-This plugin allows for the download, extraction, source control, build and release of dataverse solutions using Azure DevOps Pipelines.
+This plugin allows for the download, extraction, source control, build and release of dataverse solutions using Azure DevOps Pipelines. This utilises [spkl](https://github.com/scottdurow/SparkleXrm/wiki/spkl) by Scott Durrow to perform the solution extraction and deployment.
 
 ## Getting Started
 Once you have initalised your project you will be able to select one of the following options:
@@ -7,16 +7,18 @@ Once you have initalised your project you will be able to select one of the foll
 ![](./media/Solutions.png)
 
 ### Restore Dependencies
-This option will restore the local dependencies onto your PC.
+This option will restore the local dependencies onto your PC. This is required before you can extract or deploy a solution.
 
 ### Extract Solution
-This option will extract the solution from your Dataverse environment and place it into the solution folder.
+This option will extract the solution from your Dataverse environment and place it into the solution folder. 
+
+Extracted solutions will be unpacked allowing each component to be managed individually. This is useful for source control and allows for the use of tools such as [Power Platform Build Tools](https://marketplace.visualstudio.com/items?itemName=microsoft-IsvExpTools.PowerPlatform-BuildTools) to build managed solutions. See Below.
 
 ### Pack Solution
-This option will pack the local extracted solution into a zip file and placed it into the releases folder. Note: It will be packed as an unmanaged solution for import into a development environment.
+This option will pack the local extracted solution into a zip file and placed it into the releases folder. Note: It will be packed as an unmanaged solution for import into a development environment. 
 
 ### Deploy Solution
-This option will install an unmanaged version of the solution into your Dataverse environment. 
+This option will install an unmanaged version of the solution into your Dataverse environment. Note: This will overwrite any existing solution with the same name. 
 
 ## Managed Solutions
 The creation of managed solutions is done using Azure DevOps Pipelines. The following steps are required to setup the pipeline:
