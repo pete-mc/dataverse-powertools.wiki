@@ -4,7 +4,7 @@ This plugin allows for the download, extraction, source control, build and relea
 ## Getting Started
 Once you have initalised your project you will be able to select one of the following options:
 
-![](../media/Solutions.png)
+![](./media/Solutions.png)
 
 ### Restore Dependencies
 This option will restore the local dependencies onto your PC.
@@ -33,14 +33,14 @@ Enter the details for your dataverse enviroment into the panel and give the serv
 
 Note if you click "Grant access permission to all pipelines" it will save you from needing to setup access to this connection per pipeline.
 
-![](../media/DevOps%20-%20Create%20Service%20Connection%203.png)
+![](./media/DevOps%20-%20Create%20Service%20Connection%203.png)
 
 ### Create a pipeline
 To create a pipeline, navigate to Pipelines and select New Pipeline.
-![](../media/DevOps%20-%20Create%20Pipeline.png)
+![](./media/DevOps%20-%20Create%20Pipeline.png)
 
 Select Azure Repos Git as the location of your code.
-![](../media/DevOps%20-%20Create%20Pipeline%202.png)
+![](./media/DevOps%20-%20Create%20Pipeline%202.png)
 
 Select the repository and branch that contains the extracted Dataverse solution. Azure devops should automatically select azure-pipelines.yml file from this repository. If it does not, you can select Existing Azure Pipelines YAML file and select the file from the repository.
 
