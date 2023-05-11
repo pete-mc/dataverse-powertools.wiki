@@ -24,10 +24,10 @@ The creation of managed solutions is done using Azure DevOps Pipelines. The foll
 ### Create a service connection (if required)
 To create a service connection, navigate to the project settings and select Service connections under Pipelines.
 
-![](../media/DevOps%20-%20Create%20Service%20Connection.png)
+![](./media/DevOps%20-%20Create%20Service%20Connection.png)
 
 Select Power Platform from the list of connection types. If it is not available, you will need to install the [Power Platform Build Tools extension from the marketplace](https://marketplace.visualstudio.com/items?itemName=microsoft-IsvExpTools.PowerPlatform-BuildTools).
-![](../media/DevOps%20-%20Create%20Service%20Connection%202.png)
+![](./media/DevOps%20-%20Create%20Service%20Connection%202.png)
 
 Enter the details for your dataverse enviroment into the panel and give the service connection a name, DEVENV is the default name used in the azure-piplines template from this extension.
 
@@ -44,7 +44,7 @@ Select Azure Repos Git as the location of your code.
 
 Select the repository and branch that contains the extracted Dataverse solution. Azure devops should automatically select azure-pipelines.yml file from this repository. If it does not, you can select Existing Azure Pipelines YAML file and select the file from the repository.
 
-![](../media/DevOps%20-%20Create%20Pipeline%203.png)
+![](./media/DevOps%20-%20Create%20Pipeline%203.png)
 
 Once the pipeline has been created, you will need to edit the pipeline to add the service connection onto the Power Platform Checker step. Click the settings link above this step to edit the setting using the GUI. Note: Don't change the position of the cursor when using the GUI as it will replace whatever the highlighted text is when you click add.
 
