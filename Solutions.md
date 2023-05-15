@@ -70,16 +70,16 @@ The solution checker will output the results of the tests to a sarif file. This 
 ## Release Pipelines
 The release pipeline is used to deploy the solution to a Dataverse environment. The following steps are required to setup the pipeline:
 
-1. Create a new release pipeline using the empty job template.
+1. Create a new release pipeline using the empty job template.  
 [<img src="./media/DevOps%20-%20Create%20release%201.png" width="50%" height="50%">](./media/DevOps%20-%20Create%20release%201.png)
 2. Add an artifact to the pipeline using the build pipeline created in the previous section.
 [<img src="./media/DevOps%20-%20Create%20release%202.png" width="50%" height="50%">](./media/DevOps%20-%20Create%20release%202.png)
 3. Add a stage to the pipeline if one was not created automatically.
-4. Click on the Task tab and add the following tasks to the stage
-[<img src="./media/DevOps%20-%20Create%20release%203.png" width="50%" height="50%">](./media/DevOps%20-%20Create%20release%203.png)
+4. Click on the Task tab and add the following tasks to the stage  
    * Power Platform Tool Installer - No configuration needed.  
    * Power Platform Import Solution - Select Service Principal and choose the destination environment (setup the same as Dev service connection). For the initial deployment leave the "Import as holding solution" unticked, once the solution exists in the destination envrioment you will want to tick this to do a solution upgrade.  
    * Leave this option out for inital deployments but add it for subsequent solution upgrades. Set the service connection and provide the solution schema name.  
    * Power Platform Publish Customizations - Select Service Principal and choose the destination environment. Needed for both inital and subsequent deployments.  
-5. Save the pipeline & Create a release
+[<img src="./media/DevOps%20-%20Create%20release%203.png" width="50%" height="50%">](./media/DevOps%20-%20Create%20release%203.png)
+1. Save the pipeline & Create a release  
 [<img src="./media/DevOps%20-%20Create%20release%204.png" width="50%" height="50%">](./media/DevOps%20-%20Create%20release%204.png)
