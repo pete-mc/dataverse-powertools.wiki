@@ -67,7 +67,7 @@ You should get a green tick once the pipeline has completed successfully. Once t
 [<img src="./media/DevOps%20-%20Create%20Pipeline%206.png" width="50%" height="50%">](./media/DevOps%20-%20Create%20Pipeline%206.png)
 
 ### Viewing the test results
-The solution checker will output the results of the tests to a `Sarif` file. This file can be downloaded from the `artifacts` section of the pipeline. Alternatively, you can install the [sarif viewer extension](https://marketplace.visualstudio.com/items?itemName=sariftools.sarif-viewer-build-tab) to view the results in the scans tab.  
+The solution checker will output the results of the tests to a `Sarif` file. This file can be downloaded from the `artifacts` section of the pipeline. Alternatively, you can install the [Sarif Viewer Build Tab](https://marketplace.visualstudio.com/items?itemName=sariftools.sarif-viewer-build-tab) into your DevOps organisation to view the results in the scans tab.  
 [<img src="./media/DevOps%20-%20Create%20Pipeline%207.png" width="50%" height="50%">](./media/DevOps%20-%20Create%20Pipeline%207.png)
 
 ## Release Pipelines
