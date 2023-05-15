@@ -29,8 +29,8 @@ To create a service connection, navigate to the project settings and select Serv
 [<img src="./media/DevOps%20-%20Create%20Service%20Connection.png" width="50%" height="50%">](./media/DevOps%20-%20Create%20Service%20Connection.png)
 
 
-Select Power Platform from the list of connection types. If it is not available, you will need to install the [Power Platform Build Tools extension from the marketplace](https://marketplace.visualstudio.com/items?itemName=microsoft-IsvExpTools.PowerPlatform-BuildTools).
-[<img src="./media/DevOps%20-%20Create%20Service%20Connection%202.png" width="50%" height="50%">](./media/DevOps%20-%20Create%20Service%20Connection%202.png)
+Select Power Platform from the list of connection types. If it is not available, you will need to install the [Power Platform Build Tools extension from the marketplace](https://marketplace.visualstudio.com/items?itemName=microsoft-IsvExpTools.PowerPlatform-BuildTools).  
+[<img src="./media/DevOps%20-%20Create%20Service%20Connection%202.png" width="25%" height="25%">](./media/DevOps%20-%20Create%20Service%20Connection%202.png)
 
 Enter the details for your dataverse enviroment into the panel and give the service connection a name, DEVENV is the default name used in the azure-piplines template from this extension.
 
@@ -39,10 +39,10 @@ Note if you click "Grant access permission to all pipelines" it will save you fr
 [<img src="./media/DevOps%20-%20Create%20Service%20Connection%203.png" width="25%" height="25%">](./media/DevOps%20-%20Create%20Service%20Connection%203.png)
 
 ### Create a pipeline
-To create a pipeline, navigate to Pipelines and select New Pipeline.
-[[<img src="./media/DevOps%20-%20Create%20Pipeline.png" width="50%" height="50%">](./media/DevOps%20-%20Create%20Pipeline.png)
+To create a pipeline, navigate to Pipelines and select New Pipeline.  
+[<img src="./media/DevOps%20-%20Create%20Pipeline.png" width="50%" height="50%">](./media/DevOps%20-%20Create%20Pipeline.png)
 
-Select Azure Repos Git as the location of your code.
+Select Azure Repos Git as the location of your code.  
 [<img src="./media/DevOps%20-%20Create%20Pipeline%202.png" width="50%" height="50%">](./media/DevOps%20-%20Create%20Pipeline%202.png)
 
 Select the repository and branch that contains the extracted Dataverse solution. Azure devops should automatically select azure-pipelines.yml file from this repository. If it does not, you can select Existing Azure Pipelines YAML file and select the file from the repository.
@@ -52,9 +52,20 @@ Select the repository and branch that contains the extracted Dataverse solution.
 Once the pipeline has been created, you will need to edit the pipeline to add the service connection onto the Power Platform Checker step. Click the settings link above this step to edit the setting using the GUI. Note: Don't change the position of the cursor when using the GUI as it will replace whatever the highlighted text is when you click add.
 
 Once Completed you can press Save and run and it will execute the pipeline.
+[<img src="./media/DevOps%20-%20Create%20Pipeline%204.png" width="50%" height="50%">](./media/DevOps%20-%20Create%20Pipeline%203.png)
+
+
 
 ### Accessing the built solution files
 The built solution files will be available in the artifacts section of the pipeline. You can download the files from here.
+
+You should get a green tick once the pipeline has completed successfully. Once the pipeline has completed, you can download the solution files from the artifacts section of the pipeline.  
+[<img src="./media/DevOps%20-%20Create%20Pipeline%205.png" width="50%" height="50%">](./media/DevOps%20-%20Create%20Pipeline%205.png)
+[<img src="./media/DevOps%20-%20Create%20Pipeline%206.png" width="50%" height="50%">](./media/DevOps%20-%20Create%20Pipeline%206.png)
+
+### Viewing the test results
+The solution checker will output the results of the tests to a sarif file. This file can be downloaded from the artifacts section of the pipeline. Alternatively, you can install the [sarif viewer extension](https://marketplace.visualstudio.com/items?itemName=sariftools.sarif-viewer-build-tab) to view the results in the scans tab.  
+[<img src="./media/DevOps%20-%20Create%20Pipeline%207.png" width="50%" height="50%">](./media/DevOps%20-%20Create%20Pipeline%207.png)
 
 ## Release Pipelines
 The release pipeline is used to deploy the solution to a Dataverse environment. The following steps are required to setup the pipeline:
