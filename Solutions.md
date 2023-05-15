@@ -81,7 +81,7 @@ The release pipeline is used to deploy the solution to a Dataverse environment. 
 4. Click on the Task tab and add the following tasks to the stage  
    * `Power Platform Tool Installer` - No configuration needed.  
    * `Power Platform Import Solution` - Select Service Principal and choose the destination environment (setup the same as Dev service connection). For the initial deployment leave the "Import as holding solution" unticked, once the solution exists in the destination envrioment you will want to tick this to do a solution upgrade.  
-   * `Power Platform Apply Solution Upgrade`Leave this option out for inital deployments but add it for subsequent solution upgrades. Set the service connection and provide the solution schema name.  
+   * `Power Platform Apply Solution Upgrade` - Leave this option out for inital deployments but add it for subsequent solution upgrades. Set the service connection and provide the solution schema name.  
    * `Power Platform Publish Customizations` - Select Service Principal and choose the destination environment. Needed for both inital and subsequent deployments.  
 [<img src="./media/DevOps%20-%20Create%20release%203.png" width="50%" height="50%">](./media/DevOps%20-%20Create%20release%203.png)
 1. Save the pipeline & Create a release  
