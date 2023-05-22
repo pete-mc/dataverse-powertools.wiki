@@ -6,7 +6,7 @@ Dataverse Powertools contains tools and templates to assist with the development
 
 * Extract [Solutions](./Solutions) to source control and build and release them using Azure DevOps Pipelines
 * Creating, updating, and deploying web resources with [TypeScript](./Webresources)
-* Creating (Plugins and Custom Workflows)[./Plugins]
+* Creating [Plugins and Custom Workflows](./Plugins)
 * Creating and managing Portal assets such as templates and web pages
 * Testing directly in vs code and as part of build and deployment
 
