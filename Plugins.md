@@ -15,6 +15,7 @@ Dataverse powertools has a number of features to assist with the management of p
   - [Restore Dependencies](#restore-dependencies)
   - [Generate Early Bound](#generate-early-bound)
   - [Create Plugin / Workflow Class](#create-plugin--workflow-class)
+  - [Adding step registraton decorations](#adding-step-registraton-decorations)
   - [Building Plugins](#building-plugins)
   - [Tests](#tests)
   - [Build Pipeline](#build-pipeline)
@@ -41,7 +42,7 @@ To create a new Plugin or Workflow class, right click on the `plugins_src` folde
 
 ![Create Plugin/Workflow Class](medid/../media/Plugins%201.png)
 
-Visual Studio Code will then ask you for the name of the new class. This will be the name of the class that is created and the name of the file. Note: The name of the class must be unique. 
+Visual Studio Code will then ask you for the name of the new class. This will be the name of the class that is created and the name of the file. Note: The name of the class must be unique.
 
 Note: The plugins_src.csproj is configured to include all files within the plugins_src folder so no manual changes are required to the project file.
 
@@ -111,9 +112,36 @@ namespace PluginSRC
 }
 ```
 
+## Adding step registraton decorations
+
+Thanks to [spkl](https://github.com/scottdurow/SparkleXrm/wiki/spkl), this extension is able to register both plugin steps and custom workflow steps as part of the publish process. This is done by adding a decoration to the class. The decoration can be added manually or by using the `Add Plugin Decoration` command. this can be found in the command menu or the Dataverse PowerTools sidebar.
+
+For Plugins, the command will ask you for the following information:
+
+* Message Name that the step will be registered against
+* Name of the entity that the step will be registered against
+* Stage of execution that the step will be registered against (Pre-Validation, Pre-Operation, Post-Operation)
+* Exection Mode of the step (Synchronous or Asynchronous)
+* List of filtering attributes. Comma separated list of attributes that will be used to filter the step. If the step is not filtered then leave this blank.
+* Step Name. This is the name of the step that will be registered. This must be unique.
+* Order of execution. This is the order that the step will be registered.
+* Isolation Mode. This is the isolation mode that the step will be registered as. Sandbox or None. Use Sandbox for Online environments.
+* Id. This is the Id of the step. This is a unique GUID and will be generated for you.
+
+For Workflows, the command will ask you for the following information:
+
+* Name of the Workflow Activity. This is the name of the class that will be registered.
+* Description of the Workflow Activity. This is the description that will be displayed in the workflow designer.
+* Group Name of the Workflow Activity. This is the group name that will be displayed in the workflow designer.
+* Isoaltion Mode. This is the isolation mode that the step will be registered as. Sandbox or None. Use Sandbox for Online environments.
+
 ## Building Plugins
 
-Plugins will be build and released in Debug mode when using VSCode. As part of the Azure DevOps Plugin build pipelines the plugins are rebuilt and saved as artifacts to be bundled into the managed solution as part of the solution build pipelines.
+Plugins will be build and released in Debug mode when using VSCode. To build and deploy the plugins in Debug mode use the `Dataverse PowerTools: Build and Deploy Plugins` command. This will build the plugins and deploy them to the Dataverse environment that is configured in the project. To build and deploy workflows use the `Dataverse PowerTools: Build and Deploy Workflows` command in a similar matter.
+
+If you wish to manually deploy you can build locally by using the `Dataverse PowerTools: Build Project` command. This will build the plugins and workflows in Debug mode.
+
+As part of the Azure DevOps Plugin build pipelines the plugins are rebuilt and saved as artifacts to be bundled into the managed solution as part of the solution build pipelines.
 
 ## Tests
 
