@@ -4,9 +4,19 @@ This plugin allows for the download, extraction, source control, build, and rele
 
 ## Table of Contents
 
-- [Getting Started](#getting-started)
-- [Managed Solutions](#managed-solutions)
-- [Release Pipelines](#release-pipelines)
+- [Dataverse Solutions](#dataverse-solutions)
+  - [Table of Contents](#table-of-contents)
+  - [Getting Started](#getting-started)
+    - [Restore Dependencies](#restore-dependencies)
+    - [Extract Solution](#extract-solution)
+    - [Pack Solution](#pack-solution)
+    - [Deploy Solution](#deploy-solution)
+  - [Managed Solutions](#managed-solutions)
+    - [Create a service connection (if required)](#create-a-service-connection-if-required)
+    - [Create a pipeline](#create-a-pipeline)
+    - [Accessing the built solution files](#accessing-the-built-solution-files)
+    - [Viewing the test results](#viewing-the-test-results)
+  - [Release Pipelines](#release-pipelines)
 
 ## Getting Started
 

@@ -13,6 +13,7 @@ Dataverse powertools has a number of features to assist with the management of w
 - [Dataverse Webresources](#dataverse-webresources)
   - [Table of Contents](#table-of-contents)
   - [Getting Started](#getting-started)
+  - [Restore Dependencies](#restore-dependencies)
   - [Generate Typings](#generate-typings)
   - [Creating new TypeScript Class](#creating-new-typescript-class)
   - [Building the TypeScript](#building-the-typescript)
@@ -31,6 +32,10 @@ Dataverse powertools has a number of features to assist with the management of w
 
 To get started with Web Resources, you will need to initialise your project. This can be done by selecting `Initialize Project` from the command palette or side bar. This will create a instance of the Web Resources template, restore dependencies and create a new TypeScript class called `class.ts`. The following options will now be available in the command palette or side bar:  
 ![Web Resources Menu](media/Webresources.png)
+
+## Restore Dependencies
+
+This option will restore the local dependencies onto your PC. This is done for you automatically as part of the `Initialize Project` command. However it will be needed if you add additional dependencies to your project or if you are working on a project that has been cloned from a repository.
 
 ## Generate Typings
 
@@ -168,7 +173,8 @@ Note: To ensure XrmQuery works correctly, this extension will upload the depende
 
 Configure a variable group to store the credentials for the Dataverse environment. To do this, navigate to the project settings and select `Variable Groups` under `Pipelines`. Select `+ Variable Group` and give the group the name `DevEnv`.
 
-Add a variable called ConnectionString with the value of the connection string for the Dataverse environment.  Note: The connection string should be in the format 
+Add a variable called ConnectionString with the value of the connection string for the Dataverse environment.  Note: The connection string should be in the format:
+
 ```ConnectionString
 AuthType=ClientSecret;Url=https://<orgname>.crm.dynamics.com;ClientId=<clientid>;ClientSecret=<clientsecret>;
 ```
