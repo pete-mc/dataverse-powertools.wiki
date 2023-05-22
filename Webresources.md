@@ -1,3 +1,4 @@
+<!-- markdownlint-disable ul-style -->
 # Dataverse Webresources  
 
 Dataverse powertools has a number of features to assist with the management of web resources in Dataverse. These features include:  
@@ -162,6 +163,7 @@ let accounts = await XrmQuery.retrieveMultiple(x => x.accounts) // Tells XrmQuer
 // Do something with the retrieved accounts
 console.dir(accounts);
 ```
+
 See more information about XrmQuery on the XreDefinitelyTyped [wiki](https://github.com/delegateas/XrmDefinitelyTyped/wiki/XrmQuery-Web-API).
 
 Note: To ensure XrmQuery works correctly, this extension will upload the dependencies to Dataverse. You will need to ensure the dependencies are added to forms where they are requred.

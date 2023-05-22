@@ -1,3 +1,4 @@
+<!-- markdownlint-disable ul-style -->
 # Dataverse Plugins  
 
 Dataverse powertools has a number of features to assist with the management of plugins in Dataverse. These features include:  
@@ -76,7 +77,9 @@ namespace PluginSRC
     }
 }
 ```
+
 A sample of a new workflow class file is below:
+
 ``` CSharp
 using System;
 using System.Linq;

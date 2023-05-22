@@ -1,3 +1,4 @@
+<!-- markdownlint-disable ul-style -->
 # Dataverse Solutions
 
 This plugin allows for the download, extraction, source control, build, and release of Dataverse solutions using **Azure DevOps Pipelines**. This utilises [spkl](https://github.com/scottdurow/SparkleXrm/wiki/spkl) by Scott Durrow to perform the solution extraction and deployment.
