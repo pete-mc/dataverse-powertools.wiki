@@ -187,7 +187,7 @@ Create the build pipleine from the templated azure-pipelines.yml file in the roo
 
 Once the pipeline has been configured it will output the following artifacts:
 
-![Artifacts] **ADD IMAGE HERE**
+![Artifacts](media/Plugins%204.png)
 
 The outputted dll file will be in release mode and ready for consumption by the solution build pipeline for release into upstream environments.
 
@@ -196,6 +196,6 @@ The outputted dll file will be in release mode and ready for consumption by the 
 Tests and Code Coverage tabs will be available within DevOps after the build pipeline has run, see examples of the output below:
 
 <!-- Update images for plugin not typescript -->
-![Test Results](media/Webresources%205.png)
-![Code Coverage](media/Webresources%206.png)
-![Code Coverage Detaild](media/Webresources%207.png)
+![Test Results](media/Plugins%205.png)
+![Code Coverage](media/Plugins%206.png)
+![Code Coverage Detaild](media/Plugins%207.png)
