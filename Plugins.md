@@ -39,13 +39,15 @@ To generate Early Bound classes select `Generate Early Bound` from the command p
 
 ## Create Plugin / Workflow Class
 
-To create a new Plugin or Workflow class, right click on the `plugins_src` folder and select either `Dataverse Powertools: Create Plugin Class` or `Dataverse Powertools: Create Workflow Class`.
+To create a new Plugin or Workflow class, right click on the `ProjectName_src` folder and select either `Dataverse Powertools: Create Plugin Class` or `Dataverse Powertools: Create Workflow Class`.
+
+**Note:** ProjectName_ will be the actual the name of your project / namespace.
 
 ![Create Plugin/Workflow Class](medid/../media/Plugins%201.png)
 
 Visual Studio Code will then ask you for the name of the new class. This will be the name of the class that is created and the name of the file. Note: The name of the class must be unique.
 
-Note: The plugins_src.csproj is configured to include all files within the plugins_src folder so no manual changes are required to the project file.
+Note: The ProjectName_src.csproj is configured to include all files within the ProjectName_src folder so no manual changes are required to the project file.
 
 A sample of a new plugin class file is below:
 
