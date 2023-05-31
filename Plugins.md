@@ -35,19 +35,30 @@ This option will restore the local dependencies onto your PC. This is done for y
 
 ## Generate Early Bound
 
-To generate Early Bound classes select `Generate Early Bound` from the command palette or side bar. This will create a new folder called `generated` within `plugins_src` and add the classes to this folder. Note: This will need to be done each time the underlying schema changes.
+To generate Early Bound classes select `Generate Early Bound` from the command palette or side bar. This will create a new folder called `generated` within `ProjectName` and add the classes to this folder. Note: This will need to be done each time the underlying schema changes. 
+
+You can modify list of tables and actions that get earlybound classes generated from within spkl.json or by using the Earlybound Options interface in the side bar.  
+![Earlybound Options](media/earlybound-selector.png)
+To add a table select it from the list of available tables that have been fetched from dataverse. Press the refresh button to update the list.
+![Earlybound Options](media/earlybound-selector2.png)
+To remove a table or action click the red X when hovering over the item.
+![Earlybound Options](media/earlybound-selector3.png)
+To manually add a table or to add an action click on the + when hovering over the root menu item.
+![Earlybound Options](media/earlybound-selector4.png)
+
+This will automatically update your spkl.json. You will need to click generate early bourd once complete to generate the new classes.
 
 ## Create Plugin / Workflow Class
 
-To create a new Plugin or Workflow class, right click on the `ProjectName_src` folder and select either `Dataverse Powertools: Create Plugin Class` or `Dataverse Powertools: Create Workflow Class`.
+To create a new Plugin or Workflow class, right click on the `ProjectName` folder and select either `Dataverse Powertools: Create Plugin Class` or `Dataverse Powertools: Create Workflow Class`.
 
 **Note:** ProjectName_ will be the actual the name of your project / namespace.
 
-![Create Plugin/Workflow Class](medid/../media/Plugins%201.png)
+![Create Plugin/Workflow Class](media/Plugins%201.png)
 
 Visual Studio Code will then ask you for the name of the new class. This will be the name of the class that is created and the name of the file. Note: The name of the class must be unique.
 
-Note: The ProjectName_src.csproj is configured to include all files within the ProjectName_src folder so no manual changes are required to the project file.
+Note: The ProjectName.csproj is configured to include all files within the ProjectName folder so no manual changes are required to the project file.
 
 A sample of a new plugin class file is below:
 
@@ -150,7 +161,7 @@ As part of the Azure DevOps Plugin build pipelines the plugins are rebuilt and s
 
 ## Tests
 
-This extension also creates a Tests project under the `plugins_srctests` folder. It utilises Xunit and FakeXrmEasy to create tests for your plugins. The tests are run as part of the Azure DevOps build pipelines. The tests can be run locally by running the `dotnet test` command from the `plugins_srctests` folder.
+This extension also creates a Tests project under the `ProjectName_tests` folder. It utilises Xunit and FakeXrmEasy to create tests for your plugins. The tests are run as part of the Azure DevOps build pipelines. The tests can be run locally by running the `dotnet test` command from the `ProjectName_tests` folder.
 
 The following is a sample test class:
 
