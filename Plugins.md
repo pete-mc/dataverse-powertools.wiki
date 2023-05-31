@@ -38,15 +38,15 @@ This option will restore the local dependencies onto your PC. This is done for y
 To generate Early Bound classes select `Generate Early Bound` from the command palette or side bar. This will create a new folder called `generated` within `ProjectName` and add the classes to this folder. Note: This will need to be done each time the underlying schema changes. 
 
 You can modify list of tables and actions that get earlybound classes generated from within spkl.json or by using the Earlybound Options interface in the side bar.  
-![Earlybound Options](media/earlybound-selector.png)
-To add a table select it from the list of available tables that have been fetched from dataverse. Press the refresh button to update the list.
-![Earlybound Options](media/earlybound-selector2.png)
-To remove a table or action click the red X when hovering over the item.
-![Earlybound Options](media/earlybound-selector3.png)
-To manually add a table or to add an action click on the + when hovering over the root menu item.
-![Earlybound Options](media/earlybound-selector4.png)
+![Earlybound Options](media/earlybound-selector.png)  
+To add a table select it from the list of available tables that have been fetched from dataverse. Press the refresh button to update the list.  
+![Earlybound Options](media/earlybound-selector2.png)  
+To remove a table or action click the red X when hovering over the item.  
+![Earlybound Options](media/earlybound-selector3.png)  
+To manually add a table or to add an action click on the + when hovering over the root menu item.  
+![Earlybound Options](media/earlybound-selector4.png)  
 
-This will automatically update your spkl.json. You will need to click generate early bourd once complete to generate the new classes.
+This will automatically update your spkl.json. You will need to click generate early bourd once complete to generate the new classes.  
 
 ## Create Plugin / Workflow Class
 
