@@ -35,7 +35,7 @@ This option will restore the local dependencies onto your PC. This is done for y
 
 ## Generate Early Bound
 
-To generate Early Bound classes select `Generate Early Bound` from the command palette or side bar. This will create a new folder called `generated` within `ProjectName` and add the classes to this folder. Note: This will need to be done each time the underlying schema changes. 
+To generate Early Bound classes select `Generate Early Bound` from the command palette or side bar. This will create a new folder called `generated` within `ProjectName` and add the classes to this folder. Note: This will need to be done each time the underlying schema changes.  
 
 You can modify list of tables and actions that get earlybound classes generated from within spkl.json or by using the Earlybound Options interface in the side bar.  
 ![Earlybound Options](media/earlybound-selector.png)  

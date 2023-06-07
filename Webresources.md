@@ -21,6 +21,8 @@ Dataverse powertools has a number of features to assist with the management of w
     - [Local compilation](#local-compilation)
     - [Pipeline compilation](#pipeline-compilation)
   - [Calling the TypeScript from a form](#calling-the-typescript-from-a-form)
+  - [Register form events using the extension](#register-form-events-using-the-extension)
+  - [Form Intersections](#form-intersections)
   - [Debugging the TypeScript](#debugging-the-typescript)
   - [Tests](#tests)
   - [XRMQuery](#xrmquery)
@@ -116,6 +118,38 @@ To execute the OnLoad function from Dataverse you will need to add a web resourc
 
 ![Web Resource](media/Webresources%202.png)
 
+## Register form events using the extension
+
+Rather than manually add the library and registering events on the form through the Dataverse UI, you can use the `Register Form Events` command from the command palette or side bar. This will add the library to the form and register the OnLoad and OnSave events for you.
+
+In order to use this command, you will need to have created a PowerTools.RegisterEvent within the class file. This is done by using the `Add Form Registration` button which will add the following code to the class file:
+
+```typescript
+<PowerTools.RegisterEvent[]>[
+  {
+    formId: "f182e4c6-6bff-ed11-8f6d-00224897cd92",
+    event: "onload",
+    executionContext: true,
+    triggerId: "d8b98c6a-d2a3-4465-bfec-aa75adf73c15",
+    function: "prefix.Account.OnLoad",
+  },
+];
+```
+
+The formId is the id of the form in Dataverse. This can be found by opening the form in Dataverse and copying the id from the URL. The event is the event you want to register. The executionContext is a boolean value that determines whether the executionContext is passed to the function. The triggerId is the id of the trigger. This needs to be a unique guid for this trigger. The function is the function you want to call from your class when the event is triggered.
+
+## Form Intersections
+
+The extension supports the use of form intercections which are described on the XrmDefinitelyTyped [wiki](https://github.com/delegateas/XrmDefinitelyTyped/wiki/Form-intersections). Essentially, this will allow you to create a typing to support coding against multiple similar forms.
+
+To create a new form intersection, click the + icon in the Form Intersects section of the Dataverse PowerTools menu:
+
+![Intersects](media/FormIntersects1.png)
+
+You can add more that 2 tables by using the + icon next to the intersect name.
+
+Note you will need to regenerate typings each time you modify for intersects to get the latest version.
+
 ## Debugging the TypeScript
 
 Thanks to the sourcemaps you can debug the original TypeScript from within your browser when running in debug mode. To do this, open the developer tools in your browser and navigate to the sources tab. You should see the TypeScript files in the list of sources. You can then set breakpoints and step through the code as you would with any other TypeScript or JavaScript file.
@@ -166,8 +200,7 @@ console.dir(accounts);
 
 See more information about XrmQuery on the XreDefinitelyTyped [wiki](https://github.com/delegateas/XrmDefinitelyTyped/wiki/XrmQuery-Web-API).
 
-Note: To ensure XrmQuery works correctly, this extension will upload the dependencies to Dataverse. You will need to ensure the dependencies are added to forms where they are requred.
-<!-- Expand on this -->
+Note: You no longer need to register the XRMQuery library on the form it is now bundled as part of the webpack process.
 
 ## Build Pipeline
 
