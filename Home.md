@@ -1,17 +1,41 @@
-# Dataverse Powertools
+# Dataverse PowerTools
 
-[See system requirements here](https://github.com/pete-mc/dataverse-powertools/wiki/Requirements)
+Dataverse PowerTools is a Visual Studio Code extension that streamlines
+**Dataverse / Dynamics 365 / Power Platform** development. It scaffolds projects,
+manages your Dataverse connection, and runs the whole build/deploy loop —
+solutions, web resources, and plugins — without leaving the editor.
 
-Dataverse Powertools contains tools and templates to assist with the development of Dataverse and Dynamics 365 projects. It enables developers to perform various actions such as:
+Everything runs on the cross-platform [Power Platform CLI (`pac`)](https://learn.microsoft.com/power-platform/developer/cli/introduction)
+and the .NET SDK, so it works on **Windows, macOS, and Linux**.
 
-* Extract [Solutions](./Solutions) to source control and build and release them using Azure DevOps Pipelines
-* Creating, updating, and deploying web resources with [TypeScript](./Webresources)
-* Creating [Plugins and Custom Workflows](./Plugins)
-* Creating and managing Portal assets such as templates and web pages
-* Testing directly in vs code and as part of build and deployment
+## What it does
 
-It provides a user-friendly interface in the Visual Studio Code editor, allowing developers to perform all these actions without leaving the development environment. The tool provides a range of templates, snippets, and other resources to help developers speed up their development process.
+| Project type | Highlights |
+| --- | --- |
+| [Solutions](./Solutions) | Export, unpack, pack and import Dataverse solutions with `pac`, ready for source control and CI/CD. |
+| [Web Resources](./Webresources) | Write TypeScript, bundle with webpack, deploy straight to Dataverse, generate strongly-typed `Xrm` typings, and unit test with Jest + xrm-mock. |
+| [Plugins](./Plugins) | Create plugin/workflow classes, register steps with CodeLens decorations, generate early-bound types, build with `dotnet`, deploy as a plugin package, and unit test with DataverseUnitTest. |
 
-In summary, this tool is an all-in-one solution that streamlines the development process and helps developers to efficiently build and manage Dynamics 365 and Power Platform solutions in Visual Studio Code.
+## Getting started
 
-Please use the navigation to the right for detailed walkthroughs of each of the components of the extension.
+1. Install the [prerequisites](./Requirements) (.NET SDK, Node.js, Power Platform CLI).
+2. Open an empty folder in VS Code and run **Dataverse PowerTools: Initialise Project**
+   from the Command Palette (or the activity-bar view).
+3. Pick a project type, and connect to your environment with a service principal.
+
+See **[Getting Started](./Requirements)** for the full walkthrough.
+
+## The activity bar
+
+All actions are available from the **Dataverse PowerTools** activity-bar view (and
+the Command Palette). The view adapts to your project type:
+
+| Plugins | Web Resources | Solutions |
+| --- | --- | --- |
+| ![Plugin menu](media/plugin-menu.png) | ![Web resource menu](media/webresource-menu.png) | ![Solution menu](media/solution-menu.png) |
+
+## Requirements & connection
+
+The extension checks your environment (see the **System Requirements** panel) and
+stores credentials securely. Client id/secret live in VS Code secret storage — never
+in `dataverse-powertools.json`. See [Getting Started](./Requirements) for details.

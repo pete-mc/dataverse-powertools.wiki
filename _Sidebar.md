@@ -1,7 +1,8 @@
-# Menu
+# Dataverse PowerTools
 
 * [Home](./Home)
-* [Requirements](./Requirements)
-* [Solutions](./Solutions)
-* [Web Resources](./Webresources)
-* [Plugins](./Plugins)
+* [Getting Started](./Requirements)
+* **Project types**
+  * [Solutions](./Solutions)
+  * [Web Resources](./Webresources)
+  * [Plugins](./Plugins)
