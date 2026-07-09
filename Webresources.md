@@ -1,22 +1,63 @@
 # Web Resources
 
-The Web Resources project type lets you build Dataverse web resources in
-**TypeScript**, with strong typing, bundling, testing, and one-click deploy:
+Build Dataverse [web resources](https://learn.microsoft.com/power-apps/developer/model-driven-apps/web-resources)
+in **TypeScript**, with strong typing, bundling, testing, and one-click deploy:
 
-* Write web resources as TypeScript classes.
-* Bundle to a single JavaScript library with webpack.
-* **Deploy straight to Dataverse** via the Web API (no external tooling).
+* Write web resources as TypeScript classes and bundle them to one JavaScript library
+  with webpack.
+* **Deploy straight to Dataverse** via the Web API — no external tooling.
 * Generate strongly-typed `Xrm` typings with [XrmDefinitelyTyped](https://github.com/delegateas/XrmDefinitelyTyped).
 * Unit test with [Jest](https://jestjs.io/) and [xrm-mock](https://github.com/camelCaseDave/xrm-mock).
 
 ![Web resource menu](media/webresource-menu.png)
 
-## Create New Class
+**Steps:** [Prerequisites](#prerequisites) → [Generate typings](#step-1--generate-typings) →
+[Create a class](#step-2--create-a-class) → [Build](#step-3--build) →
+[Deploy](#step-4--deploy) → [Register on a form](#step-5--register-on-a-form) →
+[Test](#testing).
 
-Right-click the `webresources_src` folder (or use the menu) and choose **Create New
-Class**. You'll be asked for the class name, the Dataverse table, and the form the
-code runs on. The `library.ts` entry point is updated to include the new class so
-webpack bundles it.
+---
+
+## Prerequisites
+
+- Node.js and the web resource npm globals (`jest webpack webpack-cli typescript`) — see
+  [Getting Started](./Requirements). The project also restores `XrmDefinitelyTyped` via
+  paket on first run.
+- A [connected environment](./Authentication).
+
+> **Cross-platform note:** everything here works on Windows, macOS, and Linux **except
+> Generate Typings**, which runs `XrmDefinitelyTyped.exe` (a Windows-only .NET Framework
+> tool). On macOS/Linux you can still write, build, and deploy — you just won't get the
+> generated form typings.
+
+---
+
+## Step 1 — Generate typings
+
+Run **Dataverse PowerTools: Generate Typings** first. It runs XrmDefinitelyTyped to
+produce, into a `typings` folder:
+
+- Strongly-typed definitions for the **Web API** and each **form's `FormContext`**
+  (so you get IntelliSense for the exact fields on a form).
+- The bundled **XrmQuery** helper library (`webresources_src/lib/dg.xrmquery.web.min.js`)
+  that the webpack build references.
+
+Re-run it whenever the schema or a form's fields change.
+
+**Verify:** a `typings/XRM` folder appears and `webresources_src/lib/` contains
+`dg.xrmquery.web.min.js`.
+
+> Generate typings **before your first build** — the webpack config imports the XrmQuery
+> library that this step produces.
+
+---
+
+## Step 2 — Create a class
+
+Right-click the `webresources_src` folder (or use **Create Web Resource Class**). You'll
+be asked for the **class name**, the **Dataverse table**, and the **form** the code runs
+on. The `library.ts` entry point is updated to export the new class so webpack bundles
+it, and a matching test is scaffolded.
 
 ```typescript
 export class Account {
@@ -42,38 +83,39 @@ export class Account {
 ```
 
 Casting the form as `Form.account.Main.Information` gives full IntelliSense for the
-fields on that form — see [Generate Typings](#generate-typings).
+fields on that form — that type comes from [Step 1](#step-1--generate-typings).
 
-## Generate Typings
+---
 
-**Generate Typings** produces strongly-typed definitions for the Web API and each
-form's `FormContext` (via XrmDefinitelyTyped) into a `typings` folder. Re-run it
-whenever the schema or a form's fields change.
+## Step 3 — Build
 
-> XrmDefinitelyTyped currently runs on Windows only.
+Run **Dataverse PowerTools: Build Webresources**. webpack bundles the TypeScript into
+`bin/<prefix>_library.js` (where `<prefix>` is your solution's publisher prefix), with a
+source map for debugging.
 
-## Build & Deploy
+**Verify:** `bin/<prefix>_library.js` exists.
 
-* **Build Web Resources** — webpack bundles the TypeScript into
-  `prefix_bundle.js` (with a source map for debugging).
-* **Build & Deploy Web Resources** — builds, then upserts every file in `bin/`
-  directly to Dataverse via the Web API and publishes. If a solution is configured
-  (`webresourceSolutionName`), the resources are added to it.
+---
 
-### Calling the code from a form
+## Step 4 — Deploy
 
-Add the bundle as a web resource on the form and register the function:
+Run **Dataverse PowerTools: Build and Deploy Webresources**. It builds, then upserts
+every file in `bin/` directly to Dataverse via the Web API and publishes. If a solution
+is configured (`webresourceSolutionName`), the resources are added to it.
 
-* **Name:** `prefix_bundle.js`
-* **Function:** `prefix.ClassName.OnLoad`
+**Verify:** the log shows `Deployed webresource: <prefix>_library.js` and
+`Webresource deployment complete`; the file appears in the maker portal under Web
+Resources.
 
-Or let the extension do it — see below.
+---
 
-## Register form events
+## Step 5 — Register on a form
 
-Instead of wiring things up in the Dataverse UI, use **Add Form Registration** to
-insert a `PowerTools.RegisterEvent` block into your class, then **Register Form
-Events** to add the library and register the handlers on the form automatically.
+You can register the handler on a form in two ways:
+
+**Let the extension do it** — add a `PowerTools.RegisterEvent` block with **Add Form
+Registration**, then run **Register Form Events** to add the library and wire the
+handlers on the form automatically:
 
 ```typescript
 <PowerTools.RegisterEvent[]>[
@@ -87,18 +129,31 @@ Events** to add the library and register the handlers on the form automatically.
 ];
 ```
 
-## Form Intersections
+**Or do it manually** in the form editor — add the web resource and register the
+function:
 
-Use the **Form Intersects** view to define typings that target multiple similar
-forms at once (see the XrmDefinitelyTyped
+- **Library:** `<prefix>_library.js`
+- **Function:** `<prefix>.ClassName.OnLoad`
+- Pass the **execution context** as the first parameter.
+
+See [Configure a form to use a web resource](https://learn.microsoft.com/power-apps/developer/model-driven-apps/clientapi/events-forms-grids).
+
+---
+
+## Form intersections
+
+Use the **Form Intersects** view to generate typings that target multiple similar forms
+at once (see the XrmDefinitelyTyped
 [Form intersections](https://github.com/delegateas/XrmDefinitelyTyped/wiki/Form-intersections)
-docs). Click the **+** to add an intersect, then add the tables/forms to it, and
-re-generate typings.
+docs). Click **+** to add an intersect, add the tables/forms to it, then re-run
+**Generate Typings**.
+
+---
 
 ## Testing
 
-Create tests with **Create New Test**. Tests use Jest and xrm-mock as a fake Xrm
-implementation, so web resources run locally:
+Create tests with **Create New Test**. Tests use Jest with xrm-mock as a fake `Xrm`
+implementation, so web resources run locally without Dataverse:
 
 ```typescript
 import { Account } from "../Account";
@@ -114,6 +169,8 @@ it("keeps the value", () => {
 });
 ```
 
+---
+
 ## XrmQuery
 
 Alongside form typings, the project bundles [XrmQuery](https://github.com/delegateas/XrmDefinitelyTyped/wiki/XrmQuery-Web-API) —
@@ -126,9 +183,29 @@ const accounts = await XrmQuery.retrieveMultiple(x => x.accounts)
   .promise();
 ```
 
+---
+
+## Troubleshooting
+
+| Symptom | Fix |
+| --- | --- |
+| Build fails on a missing `dg.xrmquery.web.min` module | Run **Generate Typings** first — it produces that file. |
+| `Generate Typings` fails with `XrmDefinitelyTyped.exe … not found` | The tool restores via paket on project creation; run **Restore Dependencies**, or recreate the project. It's a **Windows-only** tool. |
+| Type errors like `Namespace 'Form' has no exported member '<table>'` | Re-run **Generate Typings** so the form/table types exist. |
+| Deploy can't connect | Re-connect — see [Refreshing a stale connection](./Authentication#refreshing-a-stale-connection). |
+
+---
+
 ## Migrating from spkl
 
-Older web resource projects used spkl for deployment. If a `spkl.json` is present,
-run **Upgrade from Spkl** — it reads the solution name into
-`dataverse-powertools.json` and removes the old spkl config. Deployment then uses the
-built-in Web API upsert described above.
+Older web resource projects used spkl for deployment. If a `spkl.json` is present, run
+**Upgrade from Spkl** — it reads the solution name into `dataverse-powertools.json` and
+removes the old spkl config. Deployment then uses the built-in Web API upsert above.
+
+---
+
+## Learn more
+
+- [Web resources for model-driven apps](https://learn.microsoft.com/power-apps/developer/model-driven-apps/web-resources)
+- [Client API reference (form scripting)](https://learn.microsoft.com/power-apps/developer/model-driven-apps/clientapi/reference)
+- [Web API overview](https://learn.microsoft.com/power-apps/developer/data-platform/webapi/overview)

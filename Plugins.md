@@ -1,27 +1,40 @@
 # Plugins
 
-The Plugins project type covers the full plugin and custom-workflow-activity
-lifecycle:
+The Plugins project type covers the full [plugin](https://learn.microsoft.com/power-apps/developer/data-platform/plug-ins)
+and custom-workflow-activity lifecycle: create classes, register steps, generate
+early-bound types, build, deploy as a plugin package, and unit test.
 
-* Create plugin and workflow classes.
-* Register steps with **CodeLens decorations** right in the C# file.
-* Generate **early-bound** types from your environment.
-* Build with the .NET SDK and deploy as a **plugin package**.
-* Unit test with [DataverseUnitTest](https://www.nuget.org/packages/DataverseUnitTest)
-  (MSTest, xUnit, or NUnit).
-
-New plugin projects are created with `pac plugin init`, so they're SDK-style and
-build with `dotnet` on any OS. (Plugin *assemblies* target .NET Framework 4.6.2 — a
-Dataverse sandbox requirement — but `dotnet build` compiles that on Windows, macOS,
-and Linux.)
+New plugin projects are created with `pac plugin init`, so they're SDK-style and build
+with `dotnet` on any OS. (Plugin *assemblies* target **.NET Framework 4.6.2** — a
+Dataverse sandbox requirement — but `dotnet build` compiles that on Windows, macOS, and
+Linux.)
 
 ![Plugin menu](media/plugin-menu.png)
 
-## Create Plugin / Workflow Class
+**Steps:** [Prerequisites](#prerequisites) → [Create a class](#step-1--create-a-plugin--workflow-class) →
+[Register steps](#step-2--register-steps-codelens) → [Early-bound types](#step-3--generate-early-bound-types) →
+[Build](#step-4--build) → [Deploy](#step-5--deploy) → [Unit test](#step-6--unit-testing).
 
-Right-click the project folder and choose **Create Plugin Class** or **Create
-Workflow Class**, then enter a name. The `.csproj` includes all files in the folder,
-so no project edits are needed.
+> **Before you start:** skim
+> [Best practices for plug-in development](https://learn.microsoft.com/power-apps/developer/data-platform/best-practices/business-logic/)
+> — stateless classes, minimal footprint, correct stage/mode choices — it will save you
+> a lot of debugging later.
+
+---
+
+## Prerequisites
+
+- The .NET SDK and the [Power Platform CLI (`pac`)](https://learn.microsoft.com/power-platform/developer/cli/introduction) — see [Getting Started](./Requirements).
+- A [connected environment](./Authentication) (early-bound generation and deploy need it).
+- The [C# extension](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp) for editing/IntelliSense.
+
+---
+
+## Step 1 — Create a plugin / workflow class
+
+Right-click the project folder and choose **Create Plugin Class** or **Create Workflow
+Class**, then enter a name. The `.csproj` includes all files in the folder, so no
+project edits are needed.
 
 ```csharp
 public class ClassName : IPlugin
@@ -37,10 +50,16 @@ public class ClassName : IPlugin
 }
 ```
 
-## Registering steps (CodeLens decorations)
+> **Best practice:** keep plug-in classes **stateless** — don't store per-request data in
+> fields, since the platform reuses instances across invocations. See
+> [Develop IPlugin implementations](https://learn.microsoft.com/power-apps/developer/data-platform/write-plug-in).
 
-Steps are registered from attributes on your class. Add or edit them with the
-**CodeLens** actions above each class in a C# file, or the **Add Plugin/Workflow
+---
+
+## Step 2 — Register steps (CodeLens)
+
+Steps are registered from attributes on your class. Add or edit them with the **CodeLens**
+actions above each class in a C# file, or the **Add Plugin Decoration** / **Add Workflow
 Decoration** commands. A unique `Id` GUID is generated for you.
 
 ```csharp
@@ -50,38 +69,71 @@ Decoration** commands. A unique `Id` GUID is generated for you.
 public class ClassName : IPlugin { /* ... */ }
 ```
 
-You'll be prompted for the message, table, stage, execution mode, filtering
-attributes, step name, order, and isolation mode.
+You'll be prompted for the **message**, **table**, **stage**, **execution mode**,
+**filtering attributes**, step name, order, and isolation mode. Use **Update Filtering
+Attributes** on the CodeLens to change which columns trigger the step.
 
-## Generate Early Bound
+> **Best practice:** register on the **narrowest** message/table/stage that does the
+> job, set **filtering attributes** so the step only fires when relevant columns change,
+> and prefer **Sandbox** isolation. See
+> [Event framework](https://learn.microsoft.com/power-apps/developer/data-platform/event-framework).
+
+---
+
+## Step 3 — Generate early-bound types
 
 Use **Generate Early Bound** (or the **Early Bound Options** view) to generate
-strongly-typed classes for your tables and messages. The options tree — powered by
-`pac modelbuilder` — lets you:
+strongly-typed classes for your tables and messages, powered by `pac modelbuilder`.
 
-* Pick the **tables** and **messages** to generate.
-* Configure the namespace, output directory, service-context name, and other
-  model-builder settings.
+1. Open **Configure Plugin Early Bound Settings** to set the **namespace**, **output
+   directory**, **service-context name**, and other model-builder options.
+2. In the **Early Bound Options** view, pick the **tables** and **messages** to generate
+   (refresh the list from Dataverse and add/remove with the inline controls).
+3. Click **Generate Early Bound**.
 
-Refresh the available tables from Dataverse, add/remove them with the inline
-controls, then click **Generate Early Bound**.
+**Verify:** the output directory fills with generated `.cs` files.
 
-## Build & Deploy
+More on early-bound: [Generate early-bound classes](https://learn.microsoft.com/power-apps/developer/data-platform/org-service/generate-early-bound-classes)
+and [`pac modelbuilder`](https://learn.microsoft.com/power-platform/developer/cli/reference/modelbuilder).
 
-* **Build Locally** — `dotnet build` the plugin project.
-* **Build Package & Deploy** — builds and deploys the plugin as a **plugin package**
-  to your environment.
+---
 
-## Unit testing
+## Step 4 — Build
 
-Click **Setup Unit Testing** to add a test project wired up with
+Run **Dataverse PowerTools: Build Locally** to `dotnet build` the plugin project.
+
+**Verify:** the build succeeds and a NuGet package (`.nupkg`) is produced under
+`bin/Release`.
+
+---
+
+## Step 5 — Deploy
+
+Run **Dataverse PowerTools: Build Package & Deploy** to build and deploy the plugin as a
+**[plugin package](https://learn.microsoft.com/power-apps/developer/data-platform/register-plug-in#plugin-package-deployment)**
+to your environment. Plugin packages let dependent assemblies ship together and make
+versioning cleaner than single-assembly deployment. The extension also registers your
+CodeLens-declared steps and workflow activities.
+
+**Verify:** the log shows the package created/updated in Dataverse; the steps appear
+against the plugin in the maker portal.
+
+> **Debugging:** to debug a deployed plug-in, use the
+> [Plug-in Registration Tool profiler / Plugin Trace Log](https://learn.microsoft.com/power-apps/developer/data-platform/debug-plug-in).
+> Add `ITracingService.Trace(...)` calls and read them in the Plugin Trace Log.
+
+---
+
+## Step 6 — Unit testing
+
+Run **Setup Unit Testing** to add a test project wired up with
 [DataverseUnitTest](https://www.nuget.org/packages/DataverseUnitTest). Choose your
-framework (MSTest, xUnit, or NUnit); the extension creates the project, references
-your plugin, installs the package, targets a compatible framework, and adds a
+framework (**MSTest**, **xUnit**, or **NUnit**); the extension creates the project,
+references your plugin, installs the package, targets a compatible framework, and adds a
 boilerplate test.
 
-* **Create Plugin Test** — scaffolds a new test class.
-* **Run Tests** — runs `dotnet test`.
+- **Create Plugin Test** — scaffolds a new test class.
+- **Run Tests** — runs `dotnet test` and reports results in the output channel.
 
 ```csharp
 public class PluginTests
@@ -94,8 +146,33 @@ public class PluginTests
 }
 ```
 
+> **Best practice:** unit-test business logic against a **mocked** organization service
+> so tests run fast and offline, and reserve environment deploys for integration checks.
+
+---
+
 ## Legacy projects
 
-Plugin projects created before template version 3 used spkl and are **deprecated**.
-They still load, but new features target the modern `pac`/`dotnet` flow above —
-create a new plugin project to migrate.
+Plugin projects created before template version 3 used spkl and are **deprecated**. They
+still load, but new features target the modern `pac`/`dotnet` flow above — create a new
+plugin project to migrate.
+
+---
+
+## Troubleshooting
+
+| Symptom | Fix |
+| --- | --- |
+| Early-bound generation fails to connect | Re-connect — see [Refreshing a stale connection](./Authentication#refreshing-a-stale-connection). |
+| Deploy fails validating a strong name | Plugin assemblies must be strong-named for the assembly API; the modern package flow handles this — rebuild with **Build Package & Deploy**. |
+| Steps don't fire after deploy | Check the CodeLens registration (message/table/stage/filtering attributes) and that the step is enabled in the maker portal. |
+| A plug-in throws at runtime | Add `ITracingService.Trace(...)` and read the [Plugin Trace Log](https://learn.microsoft.com/power-apps/developer/data-platform/logging-tracing). |
+
+---
+
+## Learn more
+
+- [Plug-in development overview](https://learn.microsoft.com/power-apps/developer/data-platform/plug-ins)
+- [Best practices for plug-ins](https://learn.microsoft.com/power-apps/developer/data-platform/best-practices/business-logic/)
+- [Debug plug-ins](https://learn.microsoft.com/power-apps/developer/data-platform/debug-plug-in)
+- [Register a plug-in](https://learn.microsoft.com/power-apps/developer/data-platform/register-plug-in)

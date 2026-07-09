@@ -2,7 +2,10 @@
 
 * [Home](./Home)
 * [Getting Started](./Requirements)
-* **Project types**
+* [Connecting & Authentication](./Authentication)
+* **Project guides**
   * [Solutions](./Solutions)
   * [Web Resources](./Webresources)
   * [Plugins](./Plugins)
+  * [Portals / Power Pages](./Portals)
+* [Troubleshooting](./Troubleshooting)
