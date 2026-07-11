@@ -50,9 +50,9 @@ also in the Command Palette). The panel shows *your project as cards, with live 
 - **Recent** — the last few builds/deploys/typings runs with their outcome, so failures
   don't hide in the output channel.
 
-| Plugins | Web Resources | Solutions |
-| --- | --- | --- |
-| ![Plugin menu](media/plugin-menu.png) | ![Web resource menu](media/webresource-menu.png) | ![Solution menu](media/solution-menu.png) |
+| Plugins | Web Resources | Solutions | Empty workspace |
+| --- | --- | --- | --- |
+| ![Plugin menu](media/plugin-menu.png) | ![Web resource menu](media/webresource-menu.png) | ![Solution menu](media/solution-menu.png) | ![Get started](media/get-started.png) |
 
 ## Guides
 

@@ -45,6 +45,11 @@ green the card collapses to a single `✓ requirements` line in the panel footer
 **Verify:** the panel shows `✓ requirements` (or three green rows) before you build or
 deploy.
 
+> Prefer a guided setup? The **Getting Started walkthrough** (`Help → Get Started`, or
+> **Open Walkthrough** in the panel) walks these steps with self-completing checkmarks:
+>
+> ![Walkthrough](media/walkthrough.png)
+
 ---
 
 ## Step 3 — Initialise a project
