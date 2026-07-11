@@ -20,15 +20,15 @@ in **TypeScript**, with strong typing, bundling, testing, and one-click deploy:
 
 ## Prerequisites
 
-- Node.js and the web resource npm globals (`jest webpack webpack-cli typescript`) — see
-  [Getting Started](./Requirements). The project also restores `XrmDefinitelyTyped` via
-  paket on first run.
+- Node.js and the .NET SDK — see [Getting Started](./Requirements). Everything else
+  (webpack, jest, TypeScript) is installed **per project** as local dev dependencies;
+  no global npm installs are needed.
 - A [connected environment](./Authentication).
 
-> **Cross-platform note:** everything here works on Windows, macOS, and Linux **except
-> Generate Typings**, which runs `XrmDefinitelyTyped.exe` (a Windows-only .NET Framework
-> tool). On macOS/Linux you can still write, build, and deploy — you just won't get the
-> generated form typings.
+> **Cross-platform:** everything here — including **Generate Typings** — works on
+> Windows, macOS, and Linux. Typings run a bundled cross-platform build of
+> XrmDefinitelyTyped via `dotnet`, authenticated with the extension's own connection
+> (service principal *or* interactive sign-in).
 
 ---
 
@@ -99,9 +99,11 @@ source map for debugging.
 
 ## Step 4 — Deploy
 
-Run **Dataverse PowerTools: Build and Deploy Webresources**. It builds, then upserts
-every file in `bin/` directly to Dataverse via the Web API and publishes. If a solution
-is configured (`webresourceSolutionName`), the resources are added to it.
+Click **Deploy to \<org\>** in the Actions panel (or run **Dataverse PowerTools: Build
+and Deploy Webresources**). It builds, upserts every file in `bin/` directly to
+Dataverse via the Web API, **registers your decorated form events** (next step), and
+publishes everything once at the end. If a solution is configured
+(`webresourceSolutionName`), the resources are added to it.
 
 **Verify:** the log shows `Deployed webresource: <prefix>_library.js` and
 `Webresource deployment complete`; the file appears in the maker portal under Web
@@ -114,8 +116,11 @@ Resources.
 You can register the handler on a form in two ways:
 
 **Let the extension do it** — add a `PowerTools.RegisterEvent` block with **Add Form
-Registration**, then run **Register Form Events** to add the library and wire the
-handlers on the form automatically:
+Registration**; it is applied automatically on **every deploy** (deploy-then-register is
+the order that always works — the web resource must exist before a form can reference
+it). The panel's **Form Registrations** card lists every decoration in your source —
+click a row to jump to it. To re-apply registrations without deploying, run
+**Dataverse PowerTools: Register Form Events** from the Command Palette:
 
 ```typescript
 <PowerTools.RegisterEvent[]>[
@@ -190,7 +195,7 @@ const accounts = await XrmQuery.retrieveMultiple(x => x.accounts)
 | Symptom | Fix |
 | --- | --- |
 | Build fails on a missing `dg.xrmquery.web.min` module | Run **Generate Typings** first — it produces that file. |
-| `Generate Typings` fails with `XrmDefinitelyTyped.exe … not found` | The tool restores via paket on project creation; run **Restore Dependencies**, or recreate the project. It's a **Windows-only** tool. |
+| `Generate Typings` reports the bundled tool is missing | The cross-platform typings tool ships inside the extension — reinstall/update the extension. (Older projects' paket-based `XrmDefinitelyTyped.exe` is no longer used.) |
 | Type errors like `Namespace 'Form' has no exported member '<table>'` | Re-run **Generate Typings** so the form/table types exist. |
 | Deploy can't connect | Re-connect — see [Refreshing a stale connection](./Authentication#refreshing-a-stale-connection). |
 

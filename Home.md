@@ -19,19 +19,36 @@ and the .NET SDK, so it works on **Windows, macOS, and Linux**.
 
 ## Getting started
 
-1. Install the [prerequisites](./Requirements) (.NET SDK, Node.js, Power Platform CLI).
-2. Open an empty folder in VS Code and run **Dataverse PowerTools: Initialise Project**
-   from the Command Palette (or the activity-bar view).
+1. Install the [prerequisites](./Requirements) (.NET SDK, Node.js, Power Platform CLI) —
+   the Actions panel shows a live ✓/✗ check of all three.
+2. Open an empty folder in VS Code and click **Initialise Project** in the Actions panel
+   (or run **Dataverse PowerTools: Initialise Project** from the Command Palette).
 3. Pick a project type, then **sign in interactively or with a service principal** and
    choose your environment and solution.
 
-See **[Getting Started](./Requirements)** for the full walkthrough, and
+New to the extension? The built-in **Getting Started walkthrough**
+(`Help → Get Started`, or **Open Walkthrough** in the panel) guides you through all of
+this with self-completing steps.
+
+See **[Getting Started](./Requirements)** for the full guide, and
 **[Connecting & Authentication](./Authentication)** for the sign-in options.
 
-## The activity bar
+## The Actions panel
 
-All actions are available from the **Dataverse PowerTools** activity-bar view (and the
-Command Palette). The view adapts to your project type:
+Everything lives in the **Dataverse PowerTools** activity-bar panel (all commands are
+also in the Command Palette). The panel shows *your project as cards, with live state*:
+
+- **Environment card** — the connected org, auth type, a connection indicator, and an
+  optional DEV/TEST/PROD badge (set `environmentLabel` in `dataverse-powertools.json`).
+  Switch environment or update authentication from here.
+- **Project card** — one primary action (e.g. *Deploy to \<org\>*), a short row of
+  everyday actions, and the rest behind **⋯** (including *Restore dependencies*). A
+  status line shows the last operation (running / succeeded / failed).
+- **Form Registrations** (web resources) — every `RegisterEvent` decoration found in
+  your source; click a row to jump to the file. Registrations are applied automatically
+  on every deploy.
+- **Recent** — the last few builds/deploys/typings runs with their outcome, so failures
+  don't hide in the output channel.
 
 | Plugins | Web Resources | Solutions |
 | --- | --- | --- |

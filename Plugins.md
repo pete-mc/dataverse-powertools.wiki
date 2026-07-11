@@ -32,9 +32,14 @@ Linux.)
 
 ## Step 1 — Create a plugin / workflow class
 
-Right-click the project folder and choose **Create Plugin Class** or **Create Workflow
-Class**, then enter a name. The `.csproj` includes all files in the folder, so no
-project edits are needed.
+New projects scaffold **without a sample class** — the wizard offers to create your
+first plugin class at the end of project creation. After that, right-click the project
+folder and choose **Create Plugin Class** or **Create Workflow Class** (also in the
+project card's **⋯** menu), then enter a name. The `.csproj` includes all files in the
+folder, so no project edits are needed.
+
+> **Build Package & Deploy needs at least one plugin class** — an assembly with no
+> plugin types is rejected by Dataverse, so the extension checks first and tells you.
 
 ```csharp
 public class ClassName : IPlugin
@@ -92,6 +97,11 @@ strongly-typed classes for your tables and messages, powered by `pac modelbuilde
 3. Click **Generate Early Bound**.
 
 **Verify:** the output directory fills with generated `.cs` files.
+
+Generation runs `pac modelbuilder` and **authenticates automatically** from your
+project's connection (service-principal connections create/refresh the extension's own
+`dataverse-powertools` pac profile; interactive connections use your active `pac auth`
+profile).
 
 More on early-bound: [Generate early-bound classes](https://learn.microsoft.com/power-apps/developer/data-platform/org-service/generate-early-bound-classes)
 and [`pac modelbuilder`](https://learn.microsoft.com/power-platform/developer/cli/reference/modelbuilder).

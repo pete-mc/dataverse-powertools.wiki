@@ -19,19 +19,13 @@ Dataverse PowerTools shells out to standard, cross-platform tooling. Install:
 | **Node.js** | Web resource build / bundling | [nodejs.org](https://nodejs.org/en/download) |
 | **Power Platform CLI (`pac`)** | Solution, portal and early-bound operations | [MS Learn install guide](https://learn.microsoft.com/power-platform/developer/cli/introduction#install-microsoft-power-platform-cli) |
 
-**Web resource projects** also use a few globally-installed npm packages:
+That's the whole list. Web-resource tooling (webpack, jest, TypeScript) is installed
+**per project** as local dev dependencies during project creation — no global npm
+installs.
 
-```bash
-npm i -g jest webpack webpack-cli typescript
-```
-
-You don't have to install these by hand — the extension detects what's missing and
-offers to install them (next step).
-
-> **Cross-platform:** the extension runs on **Windows, macOS, and Linux**. Two features
-> are Windows-only because they wrap Windows binaries: **web resource typings** (via
-> `XrmDefinitelyTyped.exe`) and the deprecated pre-v3 (`spkl`) plugin path. Everything
-> else — solutions, plugin build/deploy, web resource build/deploy — is cross-platform.
+> **Cross-platform:** the extension runs on **Windows, macOS, and Linux** — including
+> web resource typings, which use a bundled cross-platform XrmDefinitelyTyped run via
+> `dotnet`. The only Windows-only remnant is the deprecated pre-v3 (`spkl`) plugin path.
 
 ### Recommended VS Code extensions
 
@@ -41,16 +35,15 @@ offers to install them (next step).
 
 ---
 
-## Step 2 — Check the System Requirements panel
+## Step 2 — Check the requirements in the Actions panel
 
-Open the **Dataverse PowerTools** activity-bar view and expand **System Requirements**.
-It scans for the .NET SDK, Node.js, `pac`, and the required npm globals and shows ✅/❌
-for each.
+Open the **Dataverse PowerTools** activity-bar panel. The **System Requirements** card
+scans for the .NET SDK, Node.js and `pac`, showing ✓/✗ per tool with a download link
+for anything missing (**Recheck Requirements** re-runs the scan). Once everything is
+green the card collapses to a single `✓ requirements` line in the panel footer.
 
-- **Add Missing npm Globals** — installs any missing npm packages for you.
-- **Recheck Requirements** — re-runs the scan after you install something.
-
-**Verify:** every row shows ✅ before you build or deploy.
+**Verify:** the panel shows `✓ requirements` (or three green rows) before you build or
+deploy.
 
 ---
 

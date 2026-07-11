@@ -24,7 +24,7 @@ More: [Connecting & Authentication](./Authentication).
 
 | Symptom | Fix |
 | --- | --- |
-| A row is ❌ in **System Requirements** | Install the missing tool ([Getting Started](./Requirements)); use **Add Missing npm Globals** for npm packages, then **Recheck Requirements**. |
+| A row is ✗ in the **System Requirements** card | Install the missing tool via its **Download** link ([Getting Started](./Requirements)), then **Recheck Requirements**. |
 | Commands that call `dotnet`/`pac` do nothing | Confirm `.NET SDK` and `pac` are installed and on `PATH`; reopen the terminal/VS Code after installing so `PATH` refreshes. |
 | `npm ERESOLVE` while creating a Web Resources project | Fixed in current versions (TypeScript pinned). Update the extension; if you still hit it, delete `node_modules` and re-run **Restore Dependencies**. |
 
@@ -32,17 +32,10 @@ More: [Connecting & Authentication](./Authentication).
 
 ## Cross-platform expectations
 
-The extension runs on **Windows, macOS, and Linux**. Two things are **Windows-only**
-because they wrap Windows binaries:
-
-- **Web resource typings** (`XrmDefinitelyTyped.exe`) — see
-  [Web Resources](./Webresources#step-1--generate-typings). Build and deploy still work
-  on macOS/Linux; you just won't get generated form typings there.
-- The deprecated **pre-v3 (`spkl`) plugin path** — create a new (v3) plugin project to
-  move to the cross-platform `pac`/`dotnet` flow.
-
-Everything else — solutions, plugin build/deploy, web resource build/deploy, portals — is
-cross-platform.
+The extension runs on **Windows, macOS, and Linux** — including web resource typings,
+which run a bundled cross-platform XrmDefinitelyTyped via `dotnet`. The one remaining
+**Windows-only** piece is the deprecated **pre-v3 (`spkl`) plugin path** — create a new
+(v3) plugin project to move to the cross-platform `pac`/`dotnet` flow.
 
 ---
 
