@@ -128,9 +128,10 @@ CodeLens-declared steps and workflow activities.
 **Verify:** the log shows the package created/updated in Dataverse; the steps appear
 against the plugin in the maker portal.
 
-> **Debugging:** to debug a deployed plug-in, use the
-> [Plug-in Registration Tool profiler / Plugin Trace Log](https://learn.microsoft.com/power-apps/developer/data-platform/debug-plug-in).
-> Add `ITracingService.Trace(...)` calls and read them in the Plugin Trace Log.
+> **Debugging:** two options, both covered in **[Debugging Plugins](./Debugging-Plugins)** —
+> read server-side traces with [View Plugin Trace Logs](#viewing-plugin-trace-logs), or
+> **capture a profile in the Plugin Registration Tool and replay it as a unit test you
+> F5-debug in VS Code** with the exact captured execution context (no live org needed).
 
 ---
 
@@ -141,6 +142,9 @@ latest `plugintracelog` records from the environment and opens the selected
 one as a formatted document — message, entity, mode, duration, exception
 details and your `ITracingService.Trace(...)` output. Enable plug-in trace
 logging in the org's System Settings for records to appear.
+
+Traces tell you *what* happened; to step through the code that produced them,
+**[replay a captured profile as a debuggable unit test](./Debugging-Plugins)**.
 
 ## Step 6 — Unit testing
 
@@ -190,6 +194,7 @@ plugin project to migrate.
 
 ## Learn more
 
+- [Debugging Plugins](./Debugging-Plugins) — capture a profile in PRT, replay it as a debuggable unit test
 - [Plug-in development overview](https://learn.microsoft.com/power-apps/developer/data-platform/plug-ins)
 - [Best practices for plug-ins](https://learn.microsoft.com/power-apps/developer/data-platform/best-practices/business-logic/)
 - [Debug plug-ins](https://learn.microsoft.com/power-apps/developer/data-platform/debug-plug-in)
