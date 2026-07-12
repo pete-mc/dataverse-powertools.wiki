@@ -145,6 +145,28 @@ See [Configure a form to use a web resource](https://learn.microsoft.com/power-a
 
 ---
 
+## Debugging web resources
+
+**Debug Web Resources (local)** launches a dedicated browser where the live
+model-driven app runs **your local bundle**: edits rebuild via `webpack --watch`
+and hot-reload the form. Breakpoints set in your TypeScript bind through the
+dev build's inline source maps (new projects scaffold
+`devtool: "inline-source-map"`; older projects can switch it in
+`webpack.dev.js`). Re-running the command restarts the session cleanly, and
+stopping the debugger from VS Code's toolbar tears the whole session down —
+browser, watch build and interception. The panel shows a live session card with
+a Stop button while it runs.
+
+## Output modes: one library or one file per web resource
+
+By default every class bundles into a single `<prefix>_library.js`. New
+projects can instead choose **one JS web resource per TypeScript file**
+(`webresourceOutput: "perFile"` in `dataverse-powertools.json`): each
+`webresources_src/*.ts` builds to `bin/<prefix>_<name>.js`, with exports
+merged onto the `<prefix>` global so forms still call
+`<prefix>.Class.Function`. Deploy pushes every built file. (Local debug
+interception currently targets the bundled library.)
+
 ## Form intersections
 
 Use the **Form Intersects** view to generate typings that target multiple similar forms

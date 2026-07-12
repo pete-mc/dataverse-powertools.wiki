@@ -134,6 +134,14 @@ against the plugin in the maker portal.
 
 ---
 
+## Viewing plugin trace logs
+
+**View Plugin Trace Logs** (plugin card ⋯, or the Command Palette) pulls the
+latest `plugintracelog` records from the environment and opens the selected
+one as a formatted document — message, entity, mode, duration, exception
+details and your `ITracingService.Trace(...)` output. Enable plug-in trace
+logging in the org's System Settings for records to appear.
+
 ## Step 6 — Unit testing
 
 Run **Setup Unit Testing** to add a test project wired up with

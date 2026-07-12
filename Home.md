@@ -33,6 +33,16 @@ this with self-completing steps.
 See **[Getting Started](./Requirements)** for the full guide, and
 **[Connecting & Authentication](./Authentication)** for the sign-in options.
 
+## Multi-component repos
+
+One repo can hold **several components in subfolders** — a plugin project AND a
+web-resources project AND a solution, each a folder with its own
+`dataverse-powertools.json`. Subfolder components inherit the workspace
+connection (their settings file carries no credentials), the panel shows one
+card per component, and Explorer right-click commands target the component that
+owns the clicked file. Use **＋ Add Component** in the panel to add one — a
+repo becomes multi-component the first time you do.
+
 ## The Actions panel
 
 Everything lives in the **Dataverse PowerTools** activity-bar panel (all commands are
