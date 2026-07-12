@@ -130,8 +130,9 @@ against the plugin in the maker portal.
 
 > **Debugging:** two options, both covered in **[Debugging Plugins](./Debugging-Plugins)** —
 > read server-side traces with [View Plugin Trace Logs](#viewing-plugin-trace-logs), or
-> **capture a profile in the Plugin Registration Tool and replay it as a unit test you
-> F5-debug in VS Code** with the exact captured execution context (no live org needed).
+> **Profile next run** (one-click on Windows; capture in the Plugin Registration Tool on
+> other OSes) and **replay it as a unit test you F5-debug in VS Code** with the exact
+> captured execution context — no live org needed.
 
 ---
 
