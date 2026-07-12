@@ -7,6 +7,7 @@
   * [Solutions](./Solutions)
   * [Web Resources](./Webresources)
   * [Plugins](./Plugins)
+  * [Debugging Plugins](./Debugging-Plugins)
   * [Portals / Power Pages](./Portals)
 * [Upgrading Projects](./Upgrading-Projects)
 * [Troubleshooting](./Troubleshooting)
