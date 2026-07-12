@@ -8,4 +8,5 @@
   * [Web Resources](./Webresources)
   * [Plugins](./Plugins)
   * [Portals / Power Pages](./Portals)
+* [Upgrading Projects](./Upgrading-Projects)
 * [Troubleshooting](./Troubleshooting)
