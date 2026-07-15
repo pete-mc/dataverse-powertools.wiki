@@ -6,6 +6,16 @@ On **Windows**, the whole loop is one-click inside VS Code. On **macOS/Linux**, 
 
 The plugin card's **Debugging** section (and the Command Palette) drives all of it.
 
+## Prerequisites
+
+Before any of the debugging functions work you need:
+
+- **A deployed plug-in with a registered step** — *Build Package & Deploy* from the plugin card. There is nothing to profile until the plug-in is on the server with a step that fires.
+- **The Plugin Profiler solution installed in the environment** — a one-time, per-environment install. On Windows *Profile next run* installs it for you; on macOS/Linux install it once via the [Plugin Registration Tool](https://learn.microsoft.com/power-apps/developer/data-platform/tutorial-debug-plug-in?tabs=prt).
+- **`dotnet` and `pac`** on your PATH (see [Requirements](Requirements)).
+- **A plugin test project** for the replay step — run *Setup Plugin Unit Testing* from the plugin card if you don't have one.
+- **Windows for the two profiler-native steps** — automated *Profile next run* capture and *Replay & debug* both run the .NET Framework profiler assemblies (the same constraint the Plugin Registration Tool has). Everything in between — *Download a run*, managing trace logs — is cross-platform. This is a runtime constraint of the profiler, not of the extension.
+
 ## The overall process
 
 ```mermaid
@@ -52,6 +62,40 @@ You can also just drop a profile file exported from PRT (*View Plug-in Profile* 
 
 Requirements: a plugin **test project** (run **Setup Plugin Unit Testing** if you don't have one) and Windows for the test host (the profiler replay assemblies target .NET Framework — the same constraint PRT has).
 
+## Trace logs (a separate diagnostic — any OS)
+
+Profiling replays *one captured execution* offline. **Trace logs** are the complementary live diagnostic: whatever your plug-in writes with `ITracingService.Trace(...)`, captured server-side as it runs. Use trace logs to see what actually happened in production; use profiling to step through it in a debugger. Both are cross-platform (they're plain Web API calls — no profiler assemblies).
+
+The org-wide trace level lives on the `organization` row and is surfaced as a coloured **pill in the panel's org header**:
+
+| Pill | Level | Meaning |
+|------|-------|---------|
+| 🟢 **Trace: Off** | 0 | No plug-in trace logging |
+| 🟠 **Trace: Errors** | 1 | Log traces only when a plug-in throws |
+| 🔴 **Trace: All** | 2 | Log every plug-in execution — has a performance and storage cost |
+
+- **Change the level** — click the pill, or run **Set Plugin Trace Log Level** from the palette, and pick Off / Exception only / All. Switching to **All** asks for confirmation (it's a firehose — remember to turn it back off when you're done). The pill re-colours immediately. Works under both service-principal and interactive auth.
+- **Read the logs** — **View Plugin Trace Logs** lists the recent `plugintracelog` rows (most recent first); pick one and it opens as a formatted Markdown document (type name, message, mode, duration, and the trace text / exception).
+
+## Recommended route today
+
+- **On Windows:** *Profile next run* → trigger the plug-in → pick the run → set breakpoints → *Replay & debug*. Everything is one-click in VS Code.
+- **On macOS / Linux:** capture once in the Plugin Registration Tool (*Install Profiler* → *Start Profiling* → trigger) → *Download a run* here → set breakpoints → *Replay & debug* (on a Windows test host, as the replay assemblies are .NET Framework).
+- **Just want to see what happened in production, without a debugger?** Set trace logging to **Errors** (or **All** briefly), reproduce, then **View Plugin Trace Logs** — no profiler, no test project, any OS.
+
 ## How it works
 
 Capturing requires the profiler to be *pipeline-executable*, which only happens through the profiler's `EnablePlugin` API (what PRT's *Start Profiling* calls) — raw Web-API step edits don't make it fire. Dataverse PowerTools ships a tiny Windows-only helper that calls that API with your existing access token, so *Profile next run* needs no PRT GUI. The captured profile is stored as a `mbs_pluginprofile` row and replayed in-process by the same profiler library PRT uses.
+
+## Troubleshooting
+
+| Symptom | Cause / fix |
+|---------|-------------|
+| **"No registered plugin steps"** when profiling | The plug-in is deployed but has no registered step, so there's nothing to profile. Register a step (Build Package & Deploy) and retry. |
+| **No captured profiles** after triggering | The trigger didn't fire the profiled step (wrong message/table/stage), or profiling wasn't started. Confirm the step you picked matches the action you performed, then trigger again. |
+| **Profiler not installed** | On Windows *Profile next run* installs it automatically; if that fails, install the Plugin Profiler solution once via the Plugin Registration Tool. It's per-environment. |
+| **Replay does nothing / can't find a test project** | Run *Setup Plugin Unit Testing* to create the test project first; *Replay & debug* writes the generated `Replay_*.cs` into it. |
+| **Capture or replay unavailable on macOS / Linux** | Those two steps use the .NET Framework profiler assemblies (Windows-only). Capture in PRT and run the replay test host on Windows; *Download a run* and trace logs work everywhere. |
+| **Trace pill greyed out / trace commands say "Connect to Dataverse first"** | There's no live connection. Connect the project to Dataverse, then the trace pill and *Set/View Plugin Trace Log* commands light up. |
+
+> **Screenshots:** button and running-state captures for each function are still to be added here — they need a live environment to produce. The written guide above is complete and current.
