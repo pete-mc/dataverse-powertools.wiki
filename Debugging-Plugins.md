@@ -6,6 +6,24 @@ On **Windows**, the whole loop is one-click inside VS Code. On **macOS/Linux**, 
 
 The plugin card's **Debugging** section (and the Command Palette) drives all of it.
 
+## The overall process
+
+```mermaid
+flowchart TD
+    A[Build Package &amp; Deploy<br/>plug-in + registered step] --> B{Operating system?}
+    B -->|Windows| C[Debugging → Profile next run<br/>installs profiler, starts capture]
+    B -->|macOS / Linux| D[Plugin Registration Tool<br/>Install + Start Profiling]
+    C --> E[Trigger the plug-in in your app<br/>create/update the record, run the action]
+    D --> E
+    E --> F[Pick the captured run<br/>saved into profiles/]
+    F --> G[Set breakpoints in<br/>Execute / ExecuteDataversePlugin]
+    G --> H[Debugging → Replay &amp; debug<br/>generates Replay_Class_timestamp.cs]
+    H --> I[Debug the generated test<br/>from Test Explorer / dotnet test]
+    I --> J([Breakpoints hit with the exact<br/>captured server-side context — no live org])
+```
+
+Three stages — **profile** (capture a real execution), **download** (bring the capture local), **replay & debug** (turn it into a test you step through). On Windows all three are one-click in VS Code; elsewhere only the capture step uses the Plugin Registration Tool. Each is detailed below.
+
 ## 1. Profile the next run (Windows — in VS Code)
 
 Deploy your plug-in and register a step first (Build Package & Deploy). Then, in the plugin card's **Debugging** section, click **Profile next run**:
