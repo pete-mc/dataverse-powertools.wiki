@@ -62,7 +62,7 @@ also in the Command Palette). The panel shows *your project as cards, with live 
 
 | Plugins | Web Resources | Solutions | Empty workspace |
 | --- | --- | --- | --- |
-| ![Plugin menu](media/plugin-menu.png) | ![Web resource menu](media/webresource-menu.png) | ![Solution menu](media/solution-menu.png) | ![Get started](media/get-started.png) |
+| ![Plugin menu](media/plugin-menu.png) | ![Web resource menu](media/webresource-menu.png) | ![Solution menu](media/solution-menu.png) | ![Empty project — add components](media/blank-menu.png) |
 
 ## Guides
 
