@@ -6,6 +6,8 @@ On **Windows**, the whole loop is one-click inside VS Code. On **macOS/Linux**, 
 
 The plugin card's **Debugging** section (and the Command Palette) drives all of it.
 
+![Plugin debugging in Dataverse PowerTools — the Debugging block, the generated replay test, and a rendered trace log](media/plugin-debugging.gif)
+
 ## Prerequisites
 
 Before any of the debugging functions work you need:
@@ -60,7 +62,15 @@ You can also just drop a profile file exported from PRT (*View Plug-in Profile* 
 2. **Debugging → Replay & debug**. It generates a `Replay_<Class>_<timestamp>.cs` in your test project that deserializes the captured context and invokes your plug-in **in-process** with the profiler's replay services (the plugin type is read from the profile automatically). If no profile is in `profiles/`, it offers a file picker.
 3. **Debug** that test from the Test Explorer (or `dotnet test`). Your breakpoints hit with the exact server-side context that was captured — no live org needed.
 
+The generated replay test — set a breakpoint in your plug-in and Debug it:
+
+![The generated Replay & debug unit test](media/debug-replay-test.png)
+
 Requirements: a plugin **test project** (run **Setup Plugin Unit Testing** if you don't have one) and Windows for the test host (the profiler replay assemblies target .NET Framework — the same constraint PRT has).
+
+The **Profile & Debug…** CodeLens above a `[CrmPluginRegistration]` class is the cross-platform / PRT-guided entry point:
+
+![The Profile & Debug CodeLens on a decorated plug-in class, with the Debugging block in the panel](media/debug-codelens.png)
 
 ## Trace logs (a separate diagnostic — any OS)
 
@@ -75,7 +85,9 @@ The org-wide trace level lives on the `organization` row and is surfaced as a co
 | 🔴 **Trace: All** | 2 | Log every plug-in execution — has a performance and storage cost |
 
 - **Change the level** — click the pill, or run **Set Plugin Trace Log Level** from the palette, and pick Off / Exception only / All. Switching to **All** asks for confirmation (it's a firehose — remember to turn it back off when you're done). The pill re-colours immediately. Works under both service-principal and interactive auth.
-- **Read the logs** — **View Plugin Trace Logs** lists the recent `plugintracelog` rows (most recent first); pick one and it opens as a formatted Markdown document (type name, message, mode, duration, and the trace text / exception).
+- **Read the logs** — **View Plugin Trace Logs** lists the recent `plugintracelog` rows (most recent first); pick one and it opens as a formatted Markdown document (type name, message, mode, duration, and the trace text / exception):
+
+![A rendered plug-in trace log — type, message, timings and the Trace() output](media/debug-trace-log.png)
 
 ## Recommended route today
 
@@ -98,4 +110,4 @@ Capturing requires the profiler to be *pipeline-executable*, which only happens 
 | **Capture or replay unavailable on macOS / Linux** | Those two steps use the .NET Framework profiler assemblies (Windows-only). Capture in PRT and run the replay test host on Windows; *Download a run* and trace logs work everywhere. |
 | **Trace pill greyed out / trace commands say "Connect to Dataverse first"** | There's no live connection. Connect the project to Dataverse, then the trace pill and *Set/View Plugin Trace Log* commands light up. |
 
-> **Screenshots:** button and running-state captures for each function are still to be added here — they need a live environment to produce. The written guide above is complete and current.
+> The screenshots above are captured from the Dataverse PowerTools UI (against a demo connection). Live captures against a running model-driven app — e.g. a form re-rendering after a hot-reload, or a live-triggered trace — are best recorded in normal use.
