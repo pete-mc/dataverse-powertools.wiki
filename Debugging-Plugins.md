@@ -6,7 +6,7 @@ On **Windows**, the whole loop is one-click inside VS Code. On **macOS/Linux**, 
 
 The plugin card's **Debugging** section (and the Command Palette) drives all of it.
 
-![Plugin debugging in Dataverse PowerTools — the Debugging block, the generated replay test, and a rendered trace log](media/plugin-debugging.gif)
+![Plugin debugging in Dataverse PowerTools — the generated replay test, the replay running green in-process (no live org), and a rendered trace log](media/plugin-debugging.gif)
 
 ## Prerequisites
 
