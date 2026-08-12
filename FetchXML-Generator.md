@@ -1,124 +1,94 @@
 # FetchXML Generator
 
-Build, run and edit FetchXML **where it already lives — in your code**. There is no new file type to
-adopt: the extension finds the FetchXML in your C#, TypeScript or JavaScript, offers to run it against
-your environment, and opens a visual generator that writes your edits back into the same string literal.
+Run and edit the FetchXML that is already in your C#, TypeScript or JavaScript. A CodeLens appears above
+the query, runs it against your environment, and opens a visual generator that writes your edits back
+into the same string literal.
 
-Every screenshot below is from the automated end-to-end suite driving the real UI. (The environment name
-and URL are blanked out; you will see your own.)
+> **Preview feature.** Tick **Preview features** in the panel footer to switch the query tools on.
 
-> **Preview feature.** The query tools ship behind the `dataverse-powertools.previewFeatures` setting,
-> off by default. Tick **Preview features** in the panel footer to switch them on.
+## 1. Find the query
 
-## Why in the code, and not a `.fetchxml` file
+Open a file containing FetchXML. A lens appears above the literal: **Run**, **Edit in generator**, and an
+issue count when there is something to check.
 
-A separate file would have to be copied into your source to be any use, and then the two would drift.
-Working on the literal means what you test is what ships — including the placeholders. A query like this
-needs no special treatment:
+![The Run, Edit in generator and issue-count CodeLens above FetchXML in a C# file](media/fetchxml-01-codelens-csharp.png)
 
-```csharp
-var fetchXml = $@"<fetch top='50'>
-  <entity name='account'>
-    <attribute name='name' />
-    <filter type='and'>
-      <condition attribute='accountid' operator='eq' value='{accountId}' />
-    </filter>
-  </entity>
-</fetch>";
-return service.RetrieveMultiple(new FetchExpression(fetchXml));
-```
+Recognised without any configuration:
 
-## 1. The CodeLens finds it
+| Language | Forms |
+| --- | --- |
+| C# | verbatim (`@"…"`), interpolated (`$@"…"`), raw (`"""…"""`), and `+` concatenation |
+| TypeScript / JavaScript | template literals, quoted strings, and `+` concatenation |
 
-Open a file with FetchXML in it and a lens appears above the literal: **Run** and **Edit in generator**.
-
-![The Run and Edit in generator CodeLens above FetchXML in a C# file](media/fetchxml-01-codelens-csharp.png)
-
-It works the same on a TypeScript template literal, a `+`-concatenated chain, a C# verbatim,
-interpolated or raw string. Where a query has a problem, the lens says so — here an interpolated value
-dropped straight into an XML attribute, which breaks the query (or worse) the moment the value contains
-a quote or an `&`:
+Click the issue count to see the details. Any value your code interpolates into an attribute is flagged so
+you can check it is escaped — a quote or an `&` in the value would otherwise break the query:
 
 ![The issues lens on a TypeScript template literal with an unescaped interpolated value](media/fetchxml-02-codelens-typescript.png)
 
-## 2. Run it, and answer for the placeholders
+## 2. Run it
 
-**Run** executes the query against your connected environment. Anything your code interpolates —
-`{accountId}` above — becomes a **placeholder**, and the extension asks for a value before it runs, so a
-query full of variables is still testable:
+Click **Run**. Anything your code interpolates into the query is a **placeholder**, and you are asked for
+a value before the query runs:
 
-![The prompt asking for the accountId placeholder value before the query runs](media/fetchxml-03-parameter-prompt.png)
+![The prompt asking for the placeholder's value before the query runs](media/fetchxml-03-parameter-prompt.png)
 
-The prompt knows what the value should look like: the type is inferred from the column being compared,
-so a `Uniqueidentifier` column rejects something that is not a GUID before a round trip is wasted.
+The expected type comes from the column in the condition, so a `Uniqueidentifier` column rejects anything
+that is not a GUID and a whole-number column rejects text.
 
 ## 3. Read the results
 
-Rows come back in a results view beside your code, with the environment and the identity the query ran
-as — which matters, because your query runs there as **you**, while in production it runs as the calling
-user, so row-level security and `eq-userid` can resolve differently.
+Results open beside your code, with the row count and the environment and user the query ran as. Your
+query runs as **you** here, so row-level security and `eq-userid` may resolve differently at runtime.
 
-![The results view with the row count and the environment the query ran against](media/fetchxml-04-results.png)
+![The results view showing returned rows](media/fetchxml-04-results.png)
 
-**Copy as CSV**, **Copy as JSON** and **Copy FetchXML** are along the bottom.
+Use **Copy as CSV**, **Copy as JSON** or **Copy FetchXML** along the bottom.
 
-## 4. Edit it in the generator
+## 4. Edit it
 
-**Edit in generator** opens the query as a tree with a properties panel for whatever you select, the
-live FetchXML underneath, and your placeholders listed as parameters:
+Click **Edit in generator**.
 
 ![The FetchXML Generator: the query tree, the properties panel, the FetchXML text and the parameters](media/fetchxml-05-generator.png)
 
-- **The tree** is your query — entity, attributes, filters, conditions, links. Add and remove nodes from
-  the toolbar under it.
-- **The properties panel** offers the attributes that element actually supports, with the meaning spelled
-  out (*"Maximum rows. Cannot be combined with paging."*), so you are not guessing at FetchXML's grammar.
-- **Metadata is lazy.** Tables and columns load when you need them and are cached for the session;
-  **Reload metadata** clears that cache when you have just changed the schema.
-- **Parameters** are the placeholders taken from your code — the generator names them after your own
-  variables rather than inventing its own.
+| Area | Use |
+| --- | --- |
+| **Tree** | Select an element to edit it; add and remove entities, attributes, filters, conditions and links from the controls beneath |
+| **Properties** | The attributes the selected element supports, each with what it does and what it cannot be combined with |
+| **FetchXML** | The query as it currently stands |
+| **Parameters** | Your placeholders, named after the variables in your code |
 
-**Run** runs the edited query without touching your file. **Save to code** writes it back.
+**Run** runs the edited query without changing your file. **Reload metadata** re-reads tables and columns
+after a schema change. **Copy FetchXML** puts the query on the clipboard.
 
-## 5. Save to code
+## 5. Save it back
 
-The write-back is deliberately careful, because it is editing your source:
+**Save to code** rewrites the string literal in place. Your placeholders go back as the code expressions
+they came from, the rest of the file is untouched, and an edit that changes nothing writes nothing.
 
-- only the string literal changes — the rest of the file, including the surrounding code and formatting,
-  is left exactly as it was;
-- your placeholders are put back as the **code expressions they came from**, not as literal `@tokens`;
-- the result is re-parsed and re-read to confirm what landed, and a no-op edit writes nothing at all.
+Re-open the lens and the generator reads the same query back.
 
-Re-open the lens afterwards and the generator reads the same query back — the round trip is stable, and
-that is covered by the end-to-end suite rather than asserted here.
+## Where FetchXML can be used
 
-## Where FetchXML is used, and what each consumer supports
+| Consumer | How it takes FetchXML |
+| --- | --- |
+| Plug-in / workflow (SDK) | `new FetchExpression(xml)` — full FetchXML including aggregates and link-entity |
+| Web resource / PCF | `Xrm.WebApi.retrieveMultipleRecords(entity, "?fetchXml=" + encodeURIComponent(xml))` |
+| Saved view | The view's `fetchxml` column — no placeholders, a view cannot prompt |
+| Lookup filter | A `<filter>` fragment, not a whole `<fetch>` |
+| Portals / Power Pages | Liquid `{% fetchxml %}` |
 
-| Consumer | How it takes FetchXML | Notes |
-| --- | --- | --- |
-| Plug-in / workflow (SDK) | `new FetchExpression(xml)` | Full FetchXML, including aggregates and link-entity |
-| Web resource / PCF | `Xrm.WebApi.retrieveMultipleRecords(entity, "?fetchXml=" + encodeURIComponent(xml))` | Must be URI-encoded; paging via the platform's own cookie handling |
-| Saved view | The view's `fetchxml` column | No parameters — a view cannot prompt |
-| Lookup filter | A `<filter>` fragment only | Not a whole `<fetch>` |
-| Portals / Power Pages | Liquid `{% fetchxml %}` | Liquid, not C#/TS interpolation |
-
-The generator flags what a given consumer cannot do, so an aggregate that a lookup filter would reject
-is caught while you are writing it.
+The generator flags anything the surrounding consumer cannot accept — an aggregate in a lookup filter,
+for instance — while you are editing.
 
 ## Troubleshooting
 
-**No lens appears.** Tick **Preview features** in the panel footer. The lens also needs the text to
-actually parse as FetchXML — a malformed fragment reports an issue instead.
-
-**"Connect to Dataverse first."** Running a query needs a live connection; the generator itself, and
-editing, do not.
-
-**Metadata looks stale.** *Reload metadata* in the generator's toolbar; the cache is per session.
-
-**The prompt rejects my value.** The type comes from the column you are comparing — a GUID column wants
-a GUID, a `DateTime` wants a date. Check the condition's `attribute`.
+| Problem | Fix |
+| --- | --- |
+| No lens on a query | Tick **Preview features** in the panel footer. The text also has to parse as FetchXML — a malformed fragment reports an issue instead |
+| *"Connect to Dataverse first"* | Running needs a live connection; editing does not |
+| Tables or columns look stale | **Reload metadata** in the generator toolbar |
+| The prompt rejects your value | The type comes from the column in the condition — check its `attribute` |
 
 ## See also
 
-* [Plugins](./Plugins) — where an SDK `FetchExpression` runs
-* [Web Resources](./Webresources) — `Xrm.WebApi` and the typings that go with it
+* [Plugins](./Plugins) · [Web Resources](./Webresources) · [PCF Controls](./PCF-Controls)

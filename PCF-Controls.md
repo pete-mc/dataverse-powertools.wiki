@@ -21,10 +21,9 @@ questions decide the scaffold, and they map straight onto `pac pcf init`:
 | **Template** | **Field** / **Dataset** | A field control binds to one column; a dataset control binds to a grid or view |
 | **Framework** | **None** / **React** | Plain DOM rendering, or React (`pac pcf init --framework react`) |
 
-The result is a standard `pac pcf init` layout — worth knowing, because **the manifest lives one level
-down**: `ControlManifest.Input.xml` sits inside a `<Constructor>/` folder, and the project root (with
-`package.json` and the `.pcfproj`) is its parent. Every command resolves the root from the manifest, so
-the control works whichever of its folders you are in.
+The result is a standard `pac pcf init` layout: `ControlManifest.Input.xml` sits inside a
+`<Constructor>/` folder, and the project root (with `package.json` and the `.pcfproj`) is its parent. The
+commands work from either folder.
 
 ## 2. The card's buttons
 
@@ -39,26 +38,21 @@ the control works whichever of its folders you are in.
 | **Add service-layer structure** *(overflow)* | Adds a service/state scaffold plus snippets, so logic does not accumulate in the control class |
 | **Stop live-form debug** *(overflow)* | Ends the live-form session and stops its watcher |
 
-## 3. Two ways to test: harness or live form
+## 3. Test it: harness or live form
 
-**Run harness (hot reload)** is the fast one. The harness renders your control in a browser with mock
-data and rebuilds on save. Nothing is deployed and no environment is touched — use it for layout,
-rendering and property behaviour.
+**Run harness (hot reload)** renders your control in a browser with mock data and rebuilds on save.
+Nothing is deployed. Use it for layout, rendering and property behaviour.
 
-**Debug on live form (hot)** is the honest one. Your control runs *in the real app*, on a real form, with
-real data and real context — but the bundle it loads is the one on **your machine**, so a save rebuilds
-and the form picks it up. Use it when the harness cannot reproduce something: form context, related
-records, security, or an interaction with another control.
+**Debug on live form (hot)** runs your control on a real form with real data, while serving the bundle
+from your machine — save a file and the form picks up the change. Use it for anything the harness cannot
+reproduce: form context, related records, security, interaction with other controls.
 
-The control has to be **deployed once** first (*Push*, then put it on a form), because the extension
-intercepts the request for that deployed bundle and answers with your local build.
+To use it:
 
-> A model-driven app serves web resources through a **service worker**, which caches them — so
-> intercepting at page level alone is not enough. The live-form debugger bypasses the service worker,
-> which is what makes the swap actually take effect.
-
-Run **Stop live-form debug** when you are done: it ends the session and tree-kills the file watcher, so
-no `webpack --watch` process is left running.
+1. **Push** the control and add it to a form (once).
+2. Click **Debug on live form (hot)** and pick the record to open.
+3. Edit your code and save; the form reloads your build.
+4. Click **Stop live-form debug** when finished — this also stops the file watcher.
 
 ## 4. Ship it
 

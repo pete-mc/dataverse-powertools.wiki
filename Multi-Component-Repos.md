@@ -6,8 +6,8 @@ This is how most real solutions end up structured, and the panel is built for it
 
 ## What makes a component
 
-A **component** is any folder containing a `dataverse-powertools.json`. Discovery walks the workspace and
-lists them all, root first. A single-project repo is simply the case where the only component is the root.
+A **component** is any folder containing a `dataverse-powertools.json`. All of them are listed in the
+panel, root first.
 
 ```
 my-solution/
@@ -26,17 +26,13 @@ Each component gets its own card in the panel, with only the buttons that apply 
 
 ## Connection inheritance — set it once
 
-A subfolder component **inherits** the root's connection, tenant, publisher prefix and environment. Its
-own file only holds what is specific to it. That means:
+A subfolder component **inherits** the root's connection, tenant, publisher prefix and environment, so:
 
-- you connect **once**, at the root, and every component uses it;
-- switching the root to another environment moves every component with it;
-- there is one place to look when something is pointed at the wrong org.
+- connect **once**, at the root, and every component uses it;
+- switch the root to another environment and every component follows.
 
-> **Do not paste a connection string into a subfolder component's file to "make it explicit."** A
-> component that carries its own connection is treated as self-contained and **stops following the root**,
-> so a later environment switch silently leaves it behind. The extension is careful never to write
-> inherited fields into a component's file for exactly this reason.
+> **Do not paste a connection string into a subfolder component's file.** A component that carries its
+> own connection stops following the root, and a later environment switch will leave it behind.
 
 ## Adding a component
 
@@ -64,15 +60,14 @@ The practical habit: **have the file you care about open**, or click the button 
 
 ## Two components of the same type
 
-Two plug-in components (or two web-resource components) in one repo is a supported layout, and each keeps
-its own build, its own tests and its own Test Explorer entries. Tests from one never appear under the
-other, and running one does not run the other.
+Two plug-in components (or two web-resource components) in one repo is supported. Each keeps its own
+build, tests and Test Explorer entries; running one does not run the other.
 
-## Trace logs, profiling and the rest
+## What is per component, and what is not
 
-Anything environment-wide — the plug-in trace log level, captured profiles, the connection itself — is a
-property of the **environment**, not of a component, so it reads the same from any card. Anything
-project-shaped — build, deploy, tests, typings, early-bound — is per component.
+| Per component | Per environment (same from any card) |
+| --- | --- |
+| Build, deploy, tests, typings, early-bound | The connection, plug-in trace log level, captured profiles |
 
 ## Troubleshooting
 

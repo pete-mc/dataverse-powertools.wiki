@@ -29,16 +29,12 @@ The mutating tools are **disabled** until you opt in:
 | **`readonly`** *(default)* | Only the three read tools. Asking for a deploy gets a clear refusal naming the setting |
 | **`readwrite`** | The mutating tools are available too — **each one still asks for confirmation on every call** |
 
-Two independent gates, deliberately: the setting decides whether a tool exists for Copilot at all, and
-the confirmation decides whether this particular call happens. Turning on `readwrite` does not hand over
-your environment.
+Turning on `readwrite` does not hand over your environment: you still confirm each call.
 
-## No secrets, ever
+## Secrets
 
-The read tools return summaries built for this purpose — they name the organization URL and the auth
-*type*, and say whether a token was acquired. They never return the client secret, the client id, or the
-token itself. Secrets live in VS Code secret storage and are not part of any tool's output, so a chat
-transcript cannot leak them.
+No tool returns the client secret, the client id or the access token. The connection tool names the
+organization URL and the auth *type*, and says whether a token was acquired — nothing more.
 
 ## Setting it up
 

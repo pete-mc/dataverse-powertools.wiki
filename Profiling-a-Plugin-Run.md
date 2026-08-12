@@ -1,15 +1,11 @@
 # Profiling a Plug-in Run
 
 Capture a **real execution** of your plug-in from Dataverse, then replay it on your machine against the
-exact context the platform passed in — and stop on a breakpoint inside your plug-in while it runs. No live
-org needed to re-run it, and no `Trace()` archaeology.
+exact context the platform passed in, stopping on a breakpoint inside your plug-in while it runs.
 
-Every screenshot below is taken from the automated end-to-end suite while it drives the real UI, so what
-you see is what the extension actually does. The control being used is **outlined in orange**. (The
-environment name and URL are blanked out; you will see your own there.)
-
-The example throughout is a plug-in that onboards a new territory — it validates the name, derives a sales
-region and a territory code from it, and traces the result.
+In the screenshots, the control to use is **outlined in orange**, and the environment name and URL are
+blanked out — you will see your own. The example is a plug-in that onboards a new territory: it validates
+the name, derives a sales region and a territory code, and traces the result.
 
 > **Preview feature.** Plug-in debugging ships behind the `dataverse-powertools.previewFeatures` setting,
 > off by default. Tick **Preview features** in the panel footer and the Debugging block appears.
