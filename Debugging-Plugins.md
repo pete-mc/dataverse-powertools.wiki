@@ -8,6 +8,9 @@ The plugin card's **Debugging** section (and the Command Palette) drives all of 
 
 ![Plugin debugging in Dataverse PowerTools — the generated replay test, the replay running green in-process (no live org), and a rendered trace log](media/plugin-debugging.gif)
 
+> **Step-by-step with screenshots:** [Profiling a Plug-in Run](./Profiling-a-Plugin-Run) walks the whole
+> capture → download → replay loop with the button, dialog and picker for each step highlighted.
+
 ## Prerequisites
 
 Before any of the debugging functions work you need:
