@@ -4,9 +4,7 @@ Define a **Custom API** as a file in your repo, generate the C# handler and a ty
 from it, and deploy it to your environment — so the API's shape lives in source control next to the
 plug-in that implements it, rather than only in the environment you last clicked it into.
 
-> **Preview feature.** Tick **Preview features** in the panel footer to see these commands. The
-> definition, handler and client generation are exercised end to end; the deploy's create/update/delete
-> calls are newer — see [Status](#status) before you point it at anything you care about.
+> **Preview feature.** Tick **Preview features** in the panel footer to see these commands.
 
 ## Where it lives
 
@@ -37,14 +35,23 @@ typo is caught before it reaches the environment.
 
 ## 2. Generate the handler and the client
 
-**Generate Custom API handlers** writes the C# side: a handler class whose signature matches the
-parameters you declared, ready for your logic.
+**Generate Custom API handlers** writes the C# side into your plug-in project, at
+`<PluginProject>/CustomApi/<Class>.generated.cs`: typed request and response wrappers plus an `IPlugin`
+class with a `TODO`. Fill that in — read the inputs from `request`, set the outputs on `response`:
 
-**Generate Custom API TS clients** writes the TypeScript side: a typed function for calling the API, so a
-web resource or PCF control gets compile-time checking of the parameters and the response instead of a
-hand-built `fetch`.
+```csharp
+response.OutputValue = "echo: " + request.InputValue;
+```
 
-Re-run either after editing the definition; both are regenerated from the file.
+**Generate Custom API TS clients** writes the TypeScript side to `clients/<Class>.client.ts` — a typed
+function a web resource or PCF control can call. Copy it into that project.
+
+Re-run either after editing the definition.
+
+> **Regenerating overwrites the whole file, including the logic you wrote in `Execute`.** Until that
+> changes ([#254](https://github.com/pete-mc/dataverse-powertools/issues/254)), either keep your
+> implementation somewhere else and call it from `Execute` — a one-line call is safe to retype — or copy
+> the file before regenerating.
 
 ## 3. Deploy it
 
@@ -70,13 +77,9 @@ came back.
 
 ## Status
 
-Be aware of what is and is not proven, because "it deployed" is not the same as "it worked":
-
-- the definition format, validation, handler generation and client generation are covered by tests;
-- **the deploy's create/update/delete calls are marked in the source as not yet verified against a live
-  environment**. Try them on a development environment first and check the result in the maker portal.
-
-Sign-off for un-gating this feature is tracked in
+The full loop — define, generate, deploy the package, deploy the API, call it — runs against a live
+environment in the automated end-to-end suite, which checks the `customapi` row and its members in
+Dataverse and asserts the response the handler returns. Sign-off for un-gating the feature is tracked in
 [#225](https://github.com/pete-mc/dataverse-powertools/issues/225).
 
 ## Troubleshooting
