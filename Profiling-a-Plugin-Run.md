@@ -123,11 +123,12 @@ through the captured execution.
 
 ![The debugger paused on the breakpoint inside the plug-in](media/profiling-11-paused.png)
 
-This is the payoff: **Locals** holds the real `Target` entity the platform passed in and the values your
-code derived from it, and the **call stack** runs from the test host into your plug-in's own methods. You
-can inspect, step through, and edit-and-re-run as usual.
+This is the payoff. The **call stack** runs from the test host into your plug-in's own methods, and
+because the execution is real, **Locals** holds the actual `Target` entity the platform passed in along
+with whatever your code has derived from it so far — expand *Locals* in the Variables pane to inspect it.
+Step, watch and edit-and-re-run as usual.
 
-![Locals showing the captured Target and derived values, with the call stack through the plug-in](media/profiling-12-locals-call-stack.png)
+![The debugger paused inside the plug-in, with the call stack running from the test host into the plug-in's own methods](media/profiling-12-locals-call-stack.png)
 
 **Continue** (`F5`) runs on to the end of the replay and **Stop** ends the session early; either way the
 output reports when the replay process finished.
