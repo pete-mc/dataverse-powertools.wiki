@@ -19,7 +19,8 @@ Before any of the debugging functions work you need:
 - **The Plugin Profiler solution installed in the environment** — a one-time, per-environment install. On Windows *Profile next run* installs it for you; on macOS/Linux install it once via the [Plugin Registration Tool](https://learn.microsoft.com/power-apps/developer/data-platform/tutorial-debug-plug-in?tabs=prt).
 - **`dotnet` and `pac`** on your PATH (see [Requirements](Requirements)).
 - **A plugin test project** for the replay step — run *Setup Plugin Unit Testing* from the plugin card if you don't have one.
-- **Windows for the two profiler-native steps** — automated *Profile next run* capture and *Replay & debug* both run the .NET Framework profiler assemblies (the same constraint the Plugin Registration Tool has). Everything in between — *Download a run*, managing trace logs — is cross-platform. This is a runtime constraint of the profiler, not of the extension.
+- **Windows for the capture, and for running the replay** — *Profile next run* uses a .NET Framework capture tool (the same constraint the Plugin Registration Tool has), and the replay is a test in your plug-in test project, which targets .NET Framework. *Download a run*, generating the replay test and the trace logs are all cross-platform.
+- **The C# extension** (`ms-dotnettools.csharp`) — it provides the .NET debugger *Replay & debug* attaches. Without it the replay still runs; nothing stops.
 
 ## The overall process
 
@@ -62,14 +63,25 @@ You can also just drop a profile file exported from PRT (*View Plug-in Profile* 
 ## 3. Replay and debug (any OS)
 
 1. Set breakpoints in your plug-in's `Execute` / `ExecuteDataversePlugin`.
-2. **Debugging → Replay & debug**. It generates a `Replay_<Class>_<timestamp>.cs` in your test project that deserializes the captured context and invokes your plug-in **in-process** with the profiler's replay services (the plugin type is read from the profile automatically). If no profile is in `profiles/`, it offers a file picker.
-3. **Debug** that test from the Test Explorer (or `dotnet test`). Your breakpoints hit with the exact server-side context that was captured — no live org needed.
+2. **Debugging → Replay & debug**. It runs the captured execution back through your plug-in **with the
+   debugger attached**, so those breakpoints are hit — with the exact server-side context that was
+   captured, and no live org. If there is no replay test yet it writes one first; with several profiles
+   in `profiles/` it asks which one.
+3. Inspect, step, then **Continue** to let the run finish (or **Stop** to end the session).
 
-The generated replay test — set a breakpoint in your plug-in and Debug it:
+**Generate Replay Test** — the button next to it — writes the same `Replay_<Class>_<timestamp>.cs`
+without running it. That is the one you commit: it decodes the profile, rebuilds the
+`IPluginExecutionContext` and invokes your plug-in **in-process**, so it runs under `dotnet test` in CI
+like any other test.
 
-![The generated Replay & debug unit test](media/debug-replay-test.png)
+![The generated replay test](media/debug-replay-test.png)
 
-Requirements: a plugin **test project** (run **Setup Plugin Unit Testing** if you don't have one) and Windows for the test host (the profiler replay assemblies target .NET Framework — the same constraint PRT has).
+Requirements: a plugin **test project** (run **Setup Plugin Unit Testing** if you don't have one), the
+**C# extension** (`ms-dotnettools.csharp`) for the debugger, and Windows to run it — the plug-in test
+project targets .NET Framework, the same constraint PRT has.
+
+There is a full walkthrough with screenshots at
+[Profiling a Plug-in Run](./Profiling-a-Plugin-Run).
 
 The **Profile & Debug…** CodeLens above a `[CrmPluginRegistration]` class is the cross-platform / PRT-guided entry point:
 
@@ -95,12 +107,12 @@ The org-wide trace level lives on the `organization` row and is surfaced as a co
 ## Recommended route today
 
 - **On Windows:** *Profile next run* → trigger the plug-in → pick the run → set breakpoints → *Replay & debug*. Everything is one-click in VS Code.
-- **On macOS / Linux:** capture once in the Plugin Registration Tool (*Install Profiler* → *Start Profiling* → trigger) → *Download a run* here → set breakpoints → *Replay & debug* (on a Windows test host, as the replay assemblies are .NET Framework).
+- **On macOS / Linux:** capture once in the Plugin Registration Tool (*Install Profiler* → *Start Profiling* → trigger) → *Download a run* here → **Generate Replay Test**, which you can commit. Running and debugging it needs a Windows host, because the plug-in test project targets .NET Framework.
 - **Just want to see what happened in production, without a debugger?** Set trace logging to **Errors** (or **All** briefly), reproduce, then **View Plugin Trace Logs** — no profiler, no test project, any OS.
 
 ## How it works
 
-Capturing requires the profiler to be *pipeline-executable*, which only happens through the profiler's `EnablePlugin` API (what PRT's *Start Profiling* calls) — raw Web-API step edits don't make it fire. Dataverse PowerTools ships a tiny Windows-only helper that calls that API with your existing access token, so *Profile next run* needs no PRT GUI. The captured profile is stored as a `mbs_pluginprofile` row and replayed in-process by the same profiler library PRT uses.
+Capturing requires the profiler to be *pipeline-executable*, which only happens through the profiler's `EnablePlugin` API (what PRT's *Start Profiling* calls) — raw Web-API step edits don't make it fire. Dataverse PowerTools ships a tiny Windows-only helper that calls that API with your existing access token, so *Profile next run* needs no PRT GUI. The captured profile is stored as a `mbs_pluginprofile` row. The replay does **not** use the profiler's own assemblies: the generated harness decodes the profile (base64 → deflate → report XML) into an `IPluginExecutionContext` using `Microsoft.Xrm.Sdk` alone, then calls your plug-in in-process. That is what lets it run as an ordinary unit test — in CI, with no live org and no child AppDomain.
 
 ## Troubleshooting
 

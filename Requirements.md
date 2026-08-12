@@ -25,7 +25,9 @@ installs.
 
 > **Cross-platform:** the extension runs on **Windows, macOS, and Linux** — including
 > web resource typings, which use a bundled cross-platform XrmDefinitelyTyped run via
-> `dotnet`. The only Windows-only remnant is the deprecated pre-v3 (`spkl`) plugin path.
+> `dotnet`. The one Windows-only feature left is **capturing** a plug-in profile
+> (*Profile next run*) — the capture tool is .NET Framework. Downloading a captured run and replaying
+> it under the debugger work everywhere.
 
 ### Recommended VS Code extensions
 

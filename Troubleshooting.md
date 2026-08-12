@@ -34,8 +34,9 @@ More: [Connecting & Authentication](./Authentication).
 
 The extension runs on **Windows, macOS, and Linux** — including web resource typings,
 which run a bundled cross-platform XrmDefinitelyTyped via `dotnet`. The one remaining
-**Windows-only** piece is the deprecated **pre-v3 (`spkl`) plugin path** — create a new
-(v3) plugin project to move to the cross-platform `pac`/`dotnet` flow.
+**Windows-only** feature is **capturing** a plug-in profile (*Profile next run*), because the capture
+tool is .NET Framework. On macOS and Linux, capture once in the Plugin Registration Tool, then
+*Download a run* and replay it — see [Profiling a Plug-in Run](./Profiling-a-Plugin-Run).
 
 ---
 

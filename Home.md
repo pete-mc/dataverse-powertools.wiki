@@ -15,7 +15,18 @@ and the .NET SDK, so it works on **Windows, macOS, and Linux**.
 | [Solutions](./Solutions) | Export, unpack, pack and import Dataverse solutions with `pac`, ready for source control and CI/CD. |
 | [Web Resources](./Webresources) | Write TypeScript, bundle with webpack, deploy straight to Dataverse, generate strongly-typed `Xrm` typings, and unit test with Jest + xrm-mock. |
 | [Plugins](./Plugins) | Create plugin/workflow classes, register steps with CodeLens decorations, generate early-bound types, build with `dotnet`, deploy as a plugin package, and unit test with DataverseUnitTest. |
+| [PCF Controls](./PCF-Controls) | Scaffold field or dataset controls, build and push with `pac`, run the test harness with hot reload, or debug the deployed control on a live form. |
 | [Portals / Power Pages](./Portals) | Download and edit Power Pages site content with `pac pages`. |
+
+Some features work across project types:
+
+| Feature | Highlights |
+| --- | --- |
+| [FetchXML Generator](./FetchXML-Generator) | Find the FetchXML already in your code, run it against your environment (answering for any placeholders), and edit it in a visual generator that writes back into the same literal. |
+| [Custom APIs](./Custom-APIs) | Define a Custom API as a file in your repo, generate its C# handler and a typed TypeScript client, and deploy it. |
+| [Debugging Plugins](./Debugging-Plugins) | Capture a real server-side execution and replay it under the debugger — see [Profiling a Plug-in Run](./Profiling-a-Plugin-Run) for the walkthrough. |
+| [Copilot tools](./Copilot-Tools) | Ask Copilot Chat about your workspace's connection, components and requirements; opt in to let it deploy. |
+| [Multi-component repos](./Multi-Component-Repos) | Several projects in one repository, sharing one connection. |
 
 ## Getting started
 
@@ -68,5 +79,7 @@ also in the Command Palette). The panel shows *your project as cards, with live 
 
 - **[Getting Started](./Requirements)** — install, requirements, initialise a project.
 - **[Connecting & Authentication](./Authentication)** — interactive vs service principal, secret storage, switching environments.
-- **[Solutions](./Solutions)** · **[Web Resources](./Webresources)** · **[Plugins](./Plugins)** · **[Portals / Power Pages](./Portals)**
+- **[Solutions](./Solutions)** · **[Web Resources](./Webresources)** · **[Plugins](./Plugins)** · **[PCF Controls](./PCF-Controls)** · **[Portals / Power Pages](./Portals)**
+- **[FetchXML Generator](./FetchXML-Generator)** · **[Custom APIs](./Custom-APIs)** · **[Copilot tools](./Copilot-Tools)** · **[Multi-component repos](./Multi-Component-Repos)**
+- **[Debugging Plugins](./Debugging-Plugins)** · **[Profiling a Plug-in Run](./Profiling-a-Plugin-Run)** — capture a real execution and step through it.
 - **[Troubleshooting](./Troubleshooting)** — common issues and fixes.

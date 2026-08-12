@@ -176,9 +176,10 @@ public class PluginTests
 
 ## Legacy projects
 
-Plugin projects created before template version 3 used spkl and are **deprecated**. They
-still load, but new features target the modern `pac`/`dotnet` flow above — create a new
-plugin project to migrate.
+Plugin projects created before template version 3 used spkl. **Support for that path was removed in
+1.0.3.** Such a project still opens and still tells you how to move, but its commands now run the
+modern `pac`/`dotnet` flow above, which expects the v3 layout — so migrate rather than rely on it.
+[Upgrading Projects](./Upgrading-Projects) has the steps.
 
 ---
 
