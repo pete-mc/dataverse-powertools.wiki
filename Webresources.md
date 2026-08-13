@@ -149,7 +149,15 @@ See [Configure a form to use a web resource](https://learn.microsoft.com/power-a
 
 **Debug Web Resources (local)** launches a dedicated browser where the live
 model-driven app runs **your local bundle**: edits rebuild via `webpack --watch`
-and hot-reload the form. Breakpoints set in your TypeScript bind through the
+and hot-reload the form.
+
+Your build, on the real form — the output panel reports it served the local bundle, and the form runs it:
+
+![VS Code serving the local bundle beside the live form running it](media/webresource-hotreload-1-serving.png)
+
+Edit the source and the form picks it up, with no redeploy:
+
+![The edited setFormNotification line beside the form showing the new banner](media/webresource-hotreload-2-after-edit.png) Breakpoints set in your TypeScript bind through the
 dev build's inline source maps (new projects scaffold
 `devtool: "inline-source-map"`; older projects can switch it in
 `webpack.dev.js`). Re-running the command restarts the session cleanly, and
