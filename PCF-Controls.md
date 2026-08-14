@@ -54,6 +54,12 @@ To use it:
 3. Edit your code and save; the form reloads your build.
 4. Click **Stop live-form debug** when finished — this also stops the file watcher.
 
+It works the same way as the web-resource hot reload, and
+[Web Resources](./Webresources#debugging-web-resources) shows what that looks like side by side — your
+editor on the left, the live form running your local build on the right. The only difference is which
+bundle is intercepted: `cc_<Namespace>.<Constructor>/bundle.js` for a control, the library for a web
+resource.
+
 ## 4. Ship it
 
 1. **Add to Solution** — the control becomes part of your solution.
