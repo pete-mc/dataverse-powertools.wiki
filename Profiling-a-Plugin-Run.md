@@ -17,7 +17,7 @@ the name, derives a sales region and a territory code, and traces the result.
 | A **connected environment** | The profiler runs in the org, not on your machine |
 | A **deployed plug-in with a registered step** | You can only profile a step that exists and is **enabled** |
 | A **unit test project** | The replay runs as a test. *Set up Tests* on the plug-in card creates one |
-| **Windows**, for *Profile next run* | The capture tool is .NET Framework. On macOS/Linux, capture in the Plugin Registration Tool and use **Download a run** instead |
+| **.NET Framework**, to *run* the replay test | Capturing works on any OS (1.0.7+). Your test project targets .NET Framework, so executing the generated test needs Windows, or mono on macOS/Linux |
 | The **Plugin Profiler** solution | The extension offers to install it for you the first time |
 | The **C# extension** (`ms-dotnettools.csharp`) | Only for breakpoints — it provides the .NET debugger |
 

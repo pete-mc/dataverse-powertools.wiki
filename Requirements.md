@@ -23,11 +23,15 @@ That's the whole list. Web-resource tooling (webpack, jest, TypeScript) is insta
 **per project** as local dev dependencies during project creation — no global npm
 installs.
 
-> **Cross-platform:** the extension runs on **Windows, macOS, and Linux** — including
-> web resource typings, which use a bundled cross-platform XrmDefinitelyTyped run via
-> `dotnet`. The one Windows-only feature left is **capturing** a plug-in profile
-> (*Profile next run*) — the capture tool is .NET Framework. Downloading a captured run and replaying
-> it under the debugger work everywhere.
+> **Cross-platform:** the extension runs on **Windows, macOS, and Linux** — including web
+> resource typings (a bundled cross-platform XrmDefinitelyTyped run via `dotnet`) and, since
+> 1.0.7, **capturing** a plug-in profile (*Profile next run*), which is now ordinary Web API
+> calls rather than a .NET Framework tool.
+>
+> The one step that still needs .NET Framework is **running** a replay test: your plug-in test
+> project targets `net471`, and while `dotnet build` compiles that anywhere, `dotnet test` needs
+> the Framework test host — so *Replay & debug* means Windows, or mono on macOS/Linux. Capturing,
+> downloading a run, generating the replay test and trace logs are all native everywhere.
 
 ### Recommended VS Code extensions
 

@@ -32,11 +32,15 @@ More: [Connecting & Authentication](./Authentication).
 
 ## Cross-platform expectations
 
-The extension runs on **Windows, macOS, and Linux** — including web resource typings,
-which run a bundled cross-platform XrmDefinitelyTyped via `dotnet`. The one remaining
-**Windows-only** feature is **capturing** a plug-in profile (*Profile next run*), because the capture
-tool is .NET Framework. On macOS and Linux, capture once in the Plugin Registration Tool, then
-*Download a run* and replay it — see [Profiling a Plug-in Run](./Profiling-a-Plugin-Run).
+The extension runs on **Windows, macOS, and Linux** — including web resource typings (a bundled
+cross-platform XrmDefinitelyTyped via `dotnet`) and, since 1.0.7, **capturing** a plug-in profile
+(*Profile next run*), which no longer uses a .NET Framework tool.
+
+What still needs .NET Framework is **running** the replay test — your plug-in test project targets
+`net471`, so `dotnet test` needs the Framework test host (on Linux it builds, then aborts with
+*"Could not find 'mono' host"*). Use Windows, or install mono. Everything up to that point —
+capture, *Download a run*, **Generate Replay Test**, trace logs — is native on every OS. See
+[Profiling a Plug-in Run](./Profiling-a-Plugin-Run).
 
 ---
 
