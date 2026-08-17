@@ -32,6 +32,9 @@ installs.
 > project targets `net471`, and while `dotnet build` compiles that anywhere, `dotnet test` needs
 > the Framework test host — so *Replay & debug* means Windows, or mono on macOS/Linux. Capturing,
 > downloading a run, generating the replay test and trace logs are all native everywhere.
+>
+> You can also multi-target the plug-in to `net462;net8.0` and run replays natively on .NET 8 — see
+> [Debugging Plugins](./Debugging-Plugins#running-replays-on-macos--linux-without-net-framework).
 
 ### Recommended VS Code extensions
 

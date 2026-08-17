@@ -19,7 +19,7 @@ Before any of the debugging functions work you need:
 - **The Plugin Profiler solution installed in the environment** — a one-time, per-environment install. *Profile next run* installs it for you on any OS. (You can still install it via the [Plugin Registration Tool](https://learn.microsoft.com/power-apps/developer/data-platform/tutorial-debug-plug-in?tabs=prt) if you prefer.)
 - **`dotnet` and `pac`** on your PATH (see [Requirements](Requirements)).
 - **A plugin test project** for the replay step — run *Setup Plugin Unit Testing* from the plugin card if you don't have one.
-- **.NET Framework to RUN the replay** — the replay is a test in your plug-in test project, which targets .NET Framework (`net471`), so executing it (and so *Replay & debug*) needs Windows, or mono on macOS/Linux. `dotnet build` compiles it anywhere; `dotnet test` needs the Framework test host. Capturing, *Download a run*, **Generate Replay Test** and the trace logs are all cross-platform.
+- **.NET Framework to RUN the replay** — the replay is a test in your plug-in test project, which targets .NET Framework (`net471`), so executing it (and so *Replay & debug*) needs Windows, or mono on macOS/Linux. `dotnet build` compiles it anywhere; `dotnet test` needs the Framework test host. Capturing, *Download a run*, **Generate Replay Test** and the trace logs are all cross-platform. (There is a [workaround](#running-replays-on-macos--linux-without-net-framework) if you want replays on macOS/Linux today.)
 - **The C# extension** (`ms-dotnettools.csharp`) — it provides the .NET debugger *Replay & debug* attaches. Without it the replay still runs; nothing stops.
 
 ## The overall process
@@ -110,6 +110,39 @@ The org-wide trace level lives on the `organization` row and is surfaced as a co
 
 Capturing requires the profiler to be *pipeline-executable*. That is more than creating a step: the profiler registers a **clone** of your step pointing at its own plug-in type, carrying the stage, mode, rank, message, filter and deployment across, **moves your step's images onto the clone**, and **disables your original step** — miss any of those and the profiler silently never fires, which is why naive Web-API step edits don't work. It also writes a serialized `configuration` blob the profiler's own server-side plug-in reads back. Dataverse PowerTools does all of that over the Web API with your existing access token, so *Profile next run* needs no PRT GUI and no Windows (before 1.0.7 it shelled out to a bundled .NET Framework helper, which is why capture used to be Windows-only). The captured profile is stored as a `mbs_pluginprofile` row. The replay does **not** use the profiler's own assemblies: the generated harness decodes the profile (base64 → deflate → report XML) into an `IPluginExecutionContext` using `Microsoft.Xrm.Sdk` alone, then calls your plug-in in-process. That is what lets it run as an ordinary unit test — in CI, with no live org and no child AppDomain.
 
+## Running replays on macOS / Linux without .NET Framework
+
+Only the **deployed** plug-in assembly has to target .NET Framework — that is a Dataverse sandbox
+requirement. The copy your *tests* run against does not, and the replay harness itself uses nothing
+Framework-specific. So you can multi-target the plug-in project and run replays on .NET 8 natively.
+
+In your plug-in `.csproj`, target both and pick the SDK package per target:
+
+```xml
+<TargetFrameworks>net462;net8.0</TargetFrameworks>
+
+<ItemGroup Condition="'$(TargetFramework)'=='net462'">
+  <PackageReference Include="Microsoft.CrmSdk.CoreAssemblies" Version="9.0.2.*" />
+</ItemGroup>
+<ItemGroup Condition="'$(TargetFramework)'=='net8.0'">
+  <!-- netstandard2.0 Microsoft.Xrm.Sdk -->
+  <PackageReference Include="Microsoft.PowerPlatform.Dataverse.Client" Version="1.2.5" />
+</ItemGroup>
+```
+
+Then point the **test** project at `net8.0` and give it the same
+`Microsoft.PowerPlatform.Dataverse.Client` reference, in place of the
+`Microsoft.CrmSdk.CoreAssemblies` reference *Replay & debug* adds for you. Deploy the **net462**
+output as usual.
+
+`dotnet test` then runs the replay on the modern runtime, and breakpoints work too — the extension
+picks the `coreclr` debugger automatically for any non-`net4` target.
+
+**Caveats.** A plug-in that uses .NET-Framework-only APIs won't compile for `net8.0`, and early-bound
+classes generated for net462 are worth re-checking under net8. This is a hand-rolled recipe, not
+something the scaffolder does yet — see
+[#269](https://github.com/pete-mc/dataverse-powertools/issues/269).
+
 ## Troubleshooting
 
 | Symptom | Cause / fix |
@@ -118,7 +151,7 @@ Capturing requires the profiler to be *pipeline-executable*. That is more than c
 | **No captured profiles** after triggering | The trigger didn't fire the profiled step (wrong message/table/stage), or profiling wasn't started. Confirm the step you picked matches the action you performed, then trigger again. |
 | **Profiler not installed** | *Profile next run* installs it automatically on any OS; if that fails, install the Plugin Profiler solution once via the Plugin Registration Tool. It's per-environment. |
 | **Replay does nothing / can't find a test project** | Run *Setup Plugin Unit Testing* to create the test project first; *Replay & debug* writes the generated `Replay_*.cs` into it. |
-| **Replay test won't RUN on macOS / Linux** | Your plug-in test project targets .NET Framework, and `dotnet test` needs its test host — on Linux it builds and then aborts with *"Could not find 'mono' host"*. Install mono, or run the test on Windows. Capture, *Download a run*, **Generate Replay Test** and trace logs all work natively. |
+| **Replay test won't RUN on macOS / Linux** | Your plug-in test project targets .NET Framework, and `dotnet test` needs its test host — on Linux it builds and then aborts with *"Could not find 'mono' host"*. Install mono, run the test on Windows, or [multi-target to net8](#running-replays-on-macos--linux-without-net-framework). Capture, *Download a run*, **Generate Replay Test** and trace logs all work natively. |
 | **A step is stuck disabled after profiling** | The profiler disables your original step while it profiles the clone, and restores it when you stop. If a session was interrupted (or you stopped on macOS/Linux before 1.0.7), re-enable the step — the panel's *Active profiles* list shows anything still being profiled. |
 | **Trace pill greyed out / trace commands say "Connect to Dataverse first"** | There's no live connection. Connect the project to Dataverse, then the trace pill and *Set/View Plugin Trace Log* commands light up. |
 

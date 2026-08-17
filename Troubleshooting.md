@@ -38,7 +38,9 @@ cross-platform XrmDefinitelyTyped via `dotnet`) and, since 1.0.7, **capturing** 
 
 What still needs .NET Framework is **running** the replay test — your plug-in test project targets
 `net471`, so `dotnet test` needs the Framework test host (on Linux it builds, then aborts with
-*"Could not find 'mono' host"*). Use Windows, or install mono. Everything up to that point —
+*"Could not find 'mono' host"*). Use Windows, install mono, or
+[multi-target the plug-in to net8](./Debugging-Plugins#running-replays-on-macos--linux-without-net-framework).
+Everything up to that point —
 capture, *Download a run*, **Generate Replay Test**, trace logs — is native on every OS. See
 [Profiling a Plug-in Run](./Profiling-a-Plugin-Run).
 
